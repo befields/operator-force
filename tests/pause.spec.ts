@@ -32,6 +32,9 @@ test('pause: Esc/P toggle, auto-pause on focus loss, click to resume', async ({ 
   const c = await st(); expect(c.paused).toBe(true); expect(c.why).toBe(false);
   await page.keyboard.press('KeyP'); await expect.poll(paused, { timeout: 15_000 }).toBe(false);
   const d = await st(); expect(d.paused).toBe(false);
-  await page.keyboard.down('ArrowRight'); await page.waitForTimeout(1000); await page.keyboard.up('ArrowRight');
+  // hold the key until the ship moves (up to 15 s): on a slow runner a fixed second can pass without a game update
+  await page.keyboard.down('ArrowRight');
+  await expect.poll(() => st().then((s) => s.x), { timeout: 15_000 }).not.toBe(d.x);
+  await page.keyboard.up('ArrowRight');
   const e = await st(); console.log('moved', JSON.stringify(d), JSON.stringify(e)); expect(e.x).not.toBe(d.x);
 });
