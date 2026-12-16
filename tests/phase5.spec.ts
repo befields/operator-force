@@ -46,8 +46,9 @@ test('audio unlocks on first gesture; title then stage music; M/N toggles persis
   await of(page, 'step', 1 / 60);
   await page.waitForFunction(() => (window as any).__of.audio().track === 's1', null, { timeout: 10_000 });
   await of(page, 'skipCards'); await of(page, 'skipToBoss');
-  for (let i = 0; i < 30; i++) await of(page, 'sim', 1 / 10);
-  expect((await of(page, 'audio')).section).toBe('boss');
+  // The music switches section on the next bar of the audio clock, which runs in real time, so keep
+  // simulating until it has (a bar of the stage 1 track is under 2 s; a fast runner gets through 3 s of sim in less).
+  await expect.poll(async () => { await of(page, 'sim', 1 / 10); return (await of(page, 'audio')).section; }, { timeout: 15_000, intervals: [50] }).toBe('boss');
   expect(errors).toEqual([]);
 });
 
