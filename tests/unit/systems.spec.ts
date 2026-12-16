@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { AutoQuality } from '../../src/core/autoQuality';
-import { buildBindings, KEY_CODE_RE } from '../../src/core/input';
+import { buildBindings, KEY_CODE_RE, Input } from '../../src/core/input';
 import { sanitizeKeys, sanitizeSettings, DEFAULTS } from '../../src/data/settings';
 
 const feed = (q: AutoQuality, ms: number, seconds: number) => { const out: (string | null)[] = []; for (let t = 0; t < seconds; t += ms / 1000) out.push(q.sample(ms / 1000)); return out.filter(Boolean); };
@@ -71,5 +71,27 @@ test.describe('Button prompts', () => {
     expect(formatButtons('Press {A} to start', false, 'Space', 'ShiftLeft')).toBe('Press A to start');
     expect(formatButtons('Hold {C}: charge AI Beam', true, 'Space', 'ShiftLeft', 'KeyC')).toBe('Hold C: charge AI Beam');
     expect(keyName('Numpad0')).toBe('Num 0'); expect(keyName('ArrowUp')).toBe('Up');
+  });
+});
+
+test.describe('Keyboard taps', () => {
+  const key = (type: string, code: string) => Object.assign(new Event(type), { code, repeat: false });
+  test('a key that goes down and up between two polls still counts as one press', () => {
+    const t = new EventTarget(); const input = new Input(t as unknown as Window);
+    input.poll();
+    t.dispatchEvent(key('keydown', 'Escape')); t.dispatchEvent(key('keyup', 'Escape'));
+    input.poll(); expect(input.pads[0].start).toBe(true);
+    input.poll(); expect(input.pads[0].start).toBe(false);
+    t.dispatchEvent(key('keydown', 'Space')); t.dispatchEvent(key('keyup', 'Space'));
+    input.poll(); expect(input.pads[0].aDown).toBe(true);
+    input.poll(); expect(input.pads[0].aDown).toBe(false); expect(input.pads[0].aUp).toBe(true);
+  });
+  test('a held key stays down across polls; blur releases it', () => {
+    const t = new EventTarget(); const input = new Input(t as unknown as Window);
+    t.dispatchEvent(key('keydown', 'Space'));
+    input.poll(); expect(input.pads[0].aDown).toBe(true);
+    input.poll(); expect(input.pads[0].a).toBe(true); expect(input.pads[0].aDown).toBe(false);
+    t.dispatchEvent(new Event('blur'));
+    input.poll(); expect(input.pads[0].a).toBe(false);
   });
 });

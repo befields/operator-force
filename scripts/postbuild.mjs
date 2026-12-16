@@ -10,8 +10,8 @@ let html = readFileSync(dst, 'utf8');
 // The dev server injects styles, so index.html allows 'unsafe-inline'. The built file holds exactly
 // the inlined bundle and stylesheet, so its policy allows only those, by SHA-256 hash.
 const sha = (s) => `'sha256-${createHash('sha256').update(s, 'utf8').digest('base64')}'`;
-const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
-const styles = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]);
+const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\b[^>]*>/gi)].map((m) => m[1]);
+const styles = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style\b[^>]*>/gi)].map((m) => m[1]);
 const cspMeta = /(<meta http-equiv="Content-Security-Policy" content=")([^"]*)(")/;
 if (!scripts.length || !cspMeta.test(html)) { console.error('[postbuild] FAIL: no inline script or no CSP meta tag'); process.exit(1); }
 html = html.replace(cspMeta, (_, a, policy, b) => a + policy

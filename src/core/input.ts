@@ -59,11 +59,13 @@ export class Input {
   readonly pads: [PadState, PadState] = [blank(), blank()];
   p2Joined = false;
   private keys = new Set<string>();
+  /** Keys pressed since the last poll, so a tap that goes down and up between two frames still counts. */
+  private tapped = new Set<string>();
   private prev: [{ a: boolean; b: boolean; c: boolean; s: boolean }, { a: boolean; b: boolean; c: boolean; s: boolean }] = [{ a: false, b: false, c: false, s: false }, { a: false, b: false, c: false, s: false }];
   private anyKey = false;
   private kb = buildBindings(null);
   /** Apply remapped keys from settings. */
-  setKeyMap(map: KeyMap | null) { this.kb = buildBindings(map); this.keys.clear(); this.onHintChange?.(); }
+  setKeyMap(map: KeyMap | null) { this.kb = buildBindings(map); this.keys.clear(); this.tapped.clear(); this.onHintChange?.(); }
   /** Device the player used last; button prompts show keyboard keys only for 'keyboard'. */
   lastSource: 'keyboard' | 'gamepad' | 'touch' = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches ? 'touch' : 'keyboard';
   onHintChange: (() => void) | null = null;
@@ -77,16 +79,16 @@ export class Input {
     target.addEventListener('keydown', (e) => {
       if (e.code === 'Tab' || e.code === 'Space' || e.code.startsWith('Arrow')) e.preventDefault();
       if (!e.repeat) this.anyKey = true;
-      this.keys.add(e.code);
+      this.keys.add(e.code); this.tapped.add(e.code);
       this.setSource('keyboard');
       this.onAnyInput?.();
     });
     target.addEventListener('keyup', (e) => this.keys.delete(e.code));
-    target.addEventListener('blur', () => this.keys.clear());
+    target.addEventListener('blur', () => { this.keys.clear(); this.tapped.clear(); });
     target.addEventListener('gamepadconnected', () => this.onAnyInput?.());
   }
 
-  private k(codes: string[]) { for (const c of codes) if (this.keys.has(c)) return true; return false; }
+  private k(codes: string[]) { for (const c of codes) if (this.keys.has(c) || this.tapped.has(c)) return true; return false; }
 
   poll(): void {
     const any = this.anyKey; this.anyKey = false;
@@ -127,5 +129,6 @@ export class Input {
       if (src !== 'none') { s.source = src; if (src !== 'keyboard') this.setSource(src); }
       pr.a = a; pr.b = b; pr.c = c; pr.s = st;
     }
+    this.tapped.clear();
   }
 }
