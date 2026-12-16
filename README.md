@@ -4,7 +4,7 @@
 
 # Operator Force
 
-**Take back hybrid infrastructure in a 3D arcade shooter. Six stages, five weapon kits, and a quick debrief quiz between stages. Two players on one keyboard.**
+**Take back hybrid infrastructure in a 3D arcade shooter where you pick the right Red Hat tool for each threat. Six stages, five weapon kits, tool calls mid-stage and a debrief between stages. Two players on one keyboard.**
 
 [![Play in your browser](https://img.shields.io/badge/play-in%20your%20browser-ee0000)](https://befields.github.io/arcade-remix/#play=operator-force)
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-blue)](LICENSE)
@@ -21,28 +21,35 @@
 
 ## What it is
 
-*Operator Force (Open Source Tech Arcade)*, version 1.0.0, is a 3D arcade shooter that teaches Red Hat products, shipped as **one offline HTML file**: `dist/operator-force.html`. Fly Hatbot (and Silver, if a friend joins) through six stages to take back hybrid infrastructure from The Sprawl. Power-ups stand for Red Hat products and features doing their real jobs, and a one-question Debrief between stages checks what you picked up (a right answer is worth 5,000 points). A Booth Run takes about 3 minutes; the Full Run takes longer.
+*Operator Force (Open Source Tech Arcade)*, version 1.1.0, is a 3D arcade shooter that teaches you to pick the right Red Hat product for a problem, shipped as **one offline HTML file**: `dist/operator-force.html`. Fly Hatbot (and Silver, if a friend joins) through six stages to take back hybrid infrastructure from The Sprawl. During each stage, threats arrive as **tool calls**: play stops, the threat is described in plain words, and you pick one of three products. The right tool clears the wave and powers you up; a wrong one does nothing to the threat, and a card says why it falls short and which tool fits. A missed threat comes back later in the run for a second try. A Debrief between stages asks scenario questions, and the end report (win, loss or quit) lists what you can now do, every miss with the right answer, the products you used with their docs, and the next step. A Booth Run takes about 5 minutes; the Full Run takes longer.
 
 The file makes no network requests. It carries all code, fonts, images, models and synthesized audio inside it, and a strict Content Security Policy blocks everything else.
 
 ## 🎓 What you'll learn
 
-What OpenShift, Edge Manager, Ansible, Advanced Cluster Security and Red Hat AI each do, and more. Each stage opens with a problem and the Red Hat tool that solves it:
+- **Which Red Hat product fits a real problem**: edge fleets, unpatched servers, scattered clusters, old VMs, unsigned images, unmanaged AI.
+- **Why the near misses fall short**, so you can tell similar products apart (Satellite or Edge Manager? Trusted Artifact Signer or Advanced Cluster Security?).
 
-| Stage | Problem | Your tool |
-| --- | --- | --- |
-| 1 · Edge Skies | Remote devices are hard to update and secure, and some have been hijacked. | Red Hat Device Edge and Red Hat Edge Manager |
-| 2 · Data Center Run | Unpatched servers and configuration drift across the data center. | Red Hat Enterprise Linux, kept patched at scale with Red Hat Satellite and Red Hat Lightspeed |
-| 3 · Cloud Storm | Clusters scattered across clouds, with no single point of control. | Red Hat OpenShift, managed together with Red Hat Advanced Cluster Management |
-| 4 · Inside the Sprawl | Legacy VM sprawl: old virtual machines tangled across separate tools and teams. | Red Hat OpenShift Virtualization: run VMs and containers on one platform |
-| 5 · Supply Chain Gauntlet | Tampered dependencies slip into builds and look just like the real thing. | Trusted software supply chain: sign, verify and track what you ship |
-| 6 · The Core | Shadow AI: models running with no oversight or lifecycle. | Red Hat AI: Red Hat OpenShift AI and Red Hat AI Inference |
+You learn it by doing it: a tool call can only be won by knowing which tool fits the threat. The options are drawn the same, in a shuffled order, with no icons or colours, and the stage card never names the answer. Each stage's card lists its objectives:
 
-Pick-ups carry the same ideas: **P** items enroll helpers (Red Hat Edge Manager), **B** fires a Playbook Strike (Red Hat Ansible Automation Platform), crystals summon an Operator Pod, and the charged AI Beam is Red Hat AI. Tech tips explain each one as you collect it.
+| Stage | Problem | You'll learn | Tools you'll choose |
+| --- | --- | --- | --- |
+| 1 · Edge Skies | Remote devices are hard to update and secure, and some have been hijacked. | Which tool enrolls a fleet of small devices and keeps them updated; what a lightweight edge OS is for; how one automated fix reaches many systems the same way | Red Hat Edge Manager, Red Hat Device Edge, Red Hat Ansible Automation Platform |
+| 2 · Data Center Run | Unpatched servers and configuration drift across the data center. | How to patch many RHEL servers from one place; when a kernel fix can go in without a reboot; how to find which servers a new CVE affects | Red Hat Satellite, kernel live patching (kpatch), Red Hat Lightspeed |
+| 3 · Cloud Storm | Clusters scattered across clouds, with no single point of control. | How to manage many clusters from one control point; what stops a hijacked process reaching files; why one app platform across clouds saves rework | Red Hat Advanced Cluster Management for Kubernetes, SELinux, Red Hat OpenShift |
+| 4 · Inside the Sprawl | Legacy VM sprawl: old virtual machines tangled across separate tools and teams. | How old VMs and containers can run on one platform; what a Kubernetes Operator does, and its capability levels; what a service mesh does | Red Hat OpenShift Virtualization, Kubernetes Operators managed on OpenShift, Red Hat OpenShift Service Mesh |
+| 5 · Supply Chain Gauntlet | Tampered dependencies slip into builds and look just like the real thing. | What a signature proves, and what it doesn't; where builds should run; what guards containers while they run | Red Hat Trusted Artifact Signer, Red Hat OpenShift Pipelines, Red Hat Advanced Cluster Security for Kubernetes |
+| 6 · The Core | Shadow AI: models running with no oversight or lifecycle. | What shadow AI is and what brings it under control; which tool builds, serves and monitors models, and which serves them at scale | Red Hat OpenShift AI, Red Hat AI Inference |
+
+The **Booth Run** (stages 1 and 4) asks six tool calls: edge fleet, one fix for 300 servers and 40 unpatched RHEL servers in Stage 1; old VMs, a database to install and back up, and a container breaking policy at run time in Stage 4. Its Debrief asks three questions, one of them on Red Hat AI. The wrong options are near misses from the same family, and `docs/facts.md` lists the source for every line.
+
+Pick-ups also stand for products doing their real jobs (**P** items enroll helpers like Red Hat Edge Manager, **B** fires a Playbook Strike like Ansible Automation Platform, crystals summon an Operator Pod), and a tech tip pauses play to explain each one the first time you collect it.
 
 ## 🎮 How to play
 
 Double-click `dist/operator-force.html`. It opens in any current Chrome, Edge, Firefox or Safari. No server or internet is needed. Press fire to start.
+
+**Goal:** survive each stage and beat its boss. When a threat arrives, play stops: read it, pick the tool that fixes it (move and fire, tap it, or press 1 to 3), and the right one clears the wave. Pause (Esc, P, Start or II) shows how to play again, and Q (B on a gamepad, END RUN on touch) ends the run and shows your report.
 
 | | Player 1 | Player 2 | Gamepad | Touch |
 | --- | --- | --- | --- | --- |
@@ -51,6 +58,8 @@ Double-click `dist/operator-force.html`. It opens in any current Chrome, Edge, F
 | Charge the AI Beam (hold, release to fire) | C or L | Slash or Numpad 2 | X or right bumper/trigger | BEAM |
 | B: kit special (Playbook Strike, launch the pod, buy) | Left Shift or K | Enter or Numpad 1 | B | B |
 | Pause | Esc or P | | Start | II |
+| Tool call: pick a tool | Move + fire, or 1 / 2 / 3 | Move + fire | Stick + A | Tap it |
+| End the run (while paused) | Q | | B | END RUN |
 | Music / sound effects | M / N | | | |
 
 - **Two players:** Player 2 presses fire to join at any time. J, K and L act for Player 1 only until Player 2 joins.
@@ -58,8 +67,9 @@ Double-click `dist/operator-force.html`. It opens in any current Chrome, Edge, F
 
 ### Modes
 
-- **Booth Run:** about 3 minutes: Stage 1, a Debrief, then Stage 4.
-- **Full Run:** stages 1 to 6, with a mid-boss in stages 2 to 6 and a Debrief after every stage.
+- **Booth Run:** about 5 minutes: Stage 1 (three tool calls), a Debrief question, then Stage 4 (three tool calls, plus any second tries), two Debrief questions and the report.
+- **Full Run:** stages 1 to 6, with a mid-boss in stages 2 to 6, two tool calls per stage and a Debrief after every stage.
+- In every mode and difficulty (Booth difficulty too) the tool calls, the second tries, the Debrief and the end report stay; Booth difficulty only makes the shooting gentler.
 
 ### Weapon kits
 
@@ -138,7 +148,8 @@ npm run audit          # npm dependency audit
 ```
 
 - `npm run build` runs the type check, builds the single file and audits it: it fails on any external reference or URL-scheme string, and prints the file size.
-- `npm run test:unit`: kit rules (Wingman, Pod, Meter, Uptime), score and settings validation, auto quality, key remapping.
+- `npm run test:unit`: kit rules (Wingman, Pod, Meter, Uptime), score and settings validation, auto quality, key remapping, and the learning rules: every threat's content, misses coming back once, and bots that confirm the highlighted option, take the first one or pick names seen on the HUD never securing the mission.
+- `tests/learning.spec.ts`: the learning standard in the browser, both editions: objectives on the title and stage cards, cards that fire can't skip for 1.5 s, neutral tool call options, a wrong pick's why card holding with play paused, the miss coming back, tips pausing play, the Last call and teaching report after a loss, the report after a quit from pause, and a Booth Run played on prompts alone ending with threats left open.
 - `npm run test:e2e`: the full Playwright suite against the built file, including every stage, both run modes end to end, HUD layout at 7 screen sizes, zero network requests, bullet readability (contrast) per stage and accessibility options. Set `CHROME_PATH` to use a different Chrome. Build first.
 - `npm run lint:security`: ESLint with security rules plus bans on eval, string timers, `innerHTML`-style sinks and network APIs.
 - `npm run audit`: npm dependency audit.
@@ -147,7 +158,7 @@ npm run audit          # npm dependency audit
 
 ### Editing text and questions
 
-All player-facing copy (titles, stage names, product cards, Debrief questions, HUD labels, admin labels) is in `src/content/content.json`. Edit it, then run `npm run build`. The build fails if the file contains a URL-scheme string. Keep product names accurate; note that Insights now appears as "Red Hat Lightspeed (formerly Insights)". Product facts were last checked against docs.redhat.com and redhat.com on 2026-12-16; [`docs/facts.md`](docs/facts.md) lists each claim with its source. That was a documentation check, not a Red Hat SA review, so an SA review is still welcome before booth use. When you change a product claim, update `docs/facts.md` too.
+All player-facing copy (titles, stage names, product cards, Debrief questions, HUD labels, admin labels) is in `src/content/content.json`. Edit it, then run `npm run build`. The build fails if the file contains a URL-scheme string. Tool call threats and the products they offer are in `threats` and `products`; the first tool of each threat is the right one, and every wrong one needs its own why line. Keep product names accurate; note that Insights now appears as "Red Hat Lightspeed (formerly Insights)". Product facts were last checked against official Red Hat pages on 2026-12-16; [`docs/facts.md`](docs/facts.md) lists each claim with its source. That was a documentation check, not a Red Hat SA review, so an SA review is still welcome before booth use. When you change a product claim, update `docs/facts.md` too.
 
 ### Adding a GLB model (optional)
 

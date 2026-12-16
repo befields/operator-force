@@ -28,7 +28,7 @@ function bossTarget(w: Run['world']) {
   for (let i = 0; i < w.enemies.count; i++) { const e = w.enemies.items[i]; if (!e.boss || e.dead || e.immune || e.hp > 1e6) continue; if (!best || e.def.beamOnly) best = { x: e.x, y: e.y }; if (e.def.beamOnly) break; }
   return best;
 }
-export function installTestHooks(ctx: { loop: { setManual(m: boolean): void; step(s: number): void; simulate(s: number): void }; getRun(): Run | null; startRun(p: 1 | 2): void; input: Input; readonly frames: number; readonly mode: string; projectedFraction: typeof PF; app: AppHooks }) {
+export function installTestHooks(ctx: { loop: { setManual(m: boolean): void; step(s: number): void; simulate(s: number): void }; getRun(): Run | null; startRun(p: 1 | 2, coach?: boolean, seed?: number): void; quitRun(): void; setPause(p: boolean): void; input: Input; readonly frames: number; readonly mode: string; projectedFraction: typeof PF; app: AppHooks }) {
   const run = () => { const r = ctx.getRun(); if (!r) throw new Error('no run'); return r; };
   window.__of = {
     ready: true,
@@ -48,7 +48,21 @@ export function installTestHooks(ctx: { loop: { setManual(m: boolean): void; ste
     endRun: (r: RunResult[]) => ctx.app.endRun(r),
     toTitle: () => ctx.app.toTitle(),
     attract: () => ctx.app.attract(),
-    start: (o: string, players = 1) => { ctx.startRun(players as 1 | 2); if (o === 'horizontal') run().jumpTo('s4'); },
+    /** Older specs test the shooter alone (no tool calls, tips don't hold play); pass coach = true to play the real thing. */
+    start: (o: string, players = 1, coach = false, seed?: number) => { ctx.startRun(players as 1 | 2, coach, seed); if (o === 'horizontal') run().jumpTo('s4'); },
+    /** Learning state: the open tool call (product keys in on-screen order, highlighted index, right key), held tip, coach record. */
+    learn: () => {
+      const r = run(); const tc = r.toolCall; const c = r.coach;
+      return {
+        tool: tc.active ? { phase: tc.phaseName, id: tc.current?.id ?? null, options: tc.options, selected: tc.selected, right: tc.current?.tools[0] ?? null, text: (document.querySelector('.toolcall-card') as HTMLElement | null)?.innerText ?? '' } : null,
+        tipHeld: r.heldTip, phase: r.phase, endKind: r.endKind,
+        card: r.cards.kind, cardText: (r.cards.root.querySelector('.card') as HTMLElement | null)?.innerText ?? '', cardPage: (r.cards.root.querySelector('.card') as HTMLElement | null)?.dataset.page ?? null,
+        coach: c ? { secured: c.secured, stats: c.toolStats, pendingTools: c.pendingTools.map((t) => t.id), pendingQuiz: c.pendingQuiz.map((q) => q.id),
+          tools: [...c.tools.values()].map((t) => ({ id: t.threat.id, picks: t.picks, first: t.first, solved: t.solved })), quiz: [...c.quiz.values()].map((q) => ({ id: q.item.id, picks: q.picks, first: q.first, solved: q.solved })) } : null,
+      };
+    },
+    quit: () => ctx.quitRun(),
+    pause: (p: boolean) => ctx.setPause(p),
     skipCards: () => { const r = run(); r.cards.clear(); if (r.stage.state === 'intro') r.stage.begin(r.world); },
     skipToBoss: () => { const r = run(); r.stage.skipToBoss(r.world); },
     jump: (id: StageId) => { run().jumpTo(id); },

@@ -4,9 +4,10 @@ import { brandIcon } from './brand';
 import { el } from './dom';
 
 export interface DebriefQuestion { q: string; choices: string[]; answer: number; why: string; icon?: string }
-export interface DebriefResult { correct: boolean; pilot: number; timedOut: boolean }
+export interface DebriefResult { correct: boolean; pilot: number; timedOut: boolean; choice: number }
 
-const TIME_S = 10, RESULT_S = 3.4;
+/** Seconds to answer; a right answer's line shows 3.4 s; a wrong one holds (at least 1.5 s, until fire, 10 s at most). */
+export const TIME_S = 10, RESULT_S = 3.4, WRONG_MIN_S = 1.5, WRONG_AUTO_S = 10;
 
 /**
  * Between-stage Debrief: one multiple-choice question, 4 choices, 10 s timer.
@@ -21,13 +22,16 @@ export class Debrief {
   private result: DebriefResult | null = null; private lastY = [0, 0];
   private tapped = -1;
   onDone: ((r: DebriefResult) => void) | null = null;
+  /** shown under a wrong answer when the question will come back later in the run */
+  comebackNote = '';
+  private hintEl: HTMLElement | null = null;
 
   constructor(parent: HTMLElement) { this.root = el('div', 'debrief', undefined, parent); this.root.hidden = true; }
   get active() { return this.phase !== 'off'; }
   /** Test hook: on-screen index of the correct answer while asking, else -1. */
   get answerIndex() { return this.phase === 'ask' && this.q ? this.order.indexOf(this.q.answer) : -1; }
 
-  show(q: DebriefQuestion, rnd: () => number) {
+  show(q: DebriefQuestion, rnd: () => number, label?: string) {
     const u = content.debriefUi;
     this.q = q; this.phase = 'ask'; this.t = 0; this.sel = 0; this.result = null; this.tapped = -1;
     this.order = q.choices.map((_, i) => i);
@@ -36,7 +40,7 @@ export class Debrief {
     const card = el('div', 'debrief-card', undefined, this.root);
     const head = el('div', 'debrief-head', undefined, card);
     const icon = brandIcon(q.icon); if (icon) { const im = el('img', 'debrief-icon', undefined, head); im.src = icon; im.alt = ''; }
-    el('div', 'card-k', u.title, head);
+    el('div', 'card-k', label ?? u.title, head);
     this.timeTxt = el('div', 'debrief-time', '', head);
     el('div', 'debrief-q', q.q, card);
     const list = el('div', 'debrief-choices', undefined, card);
@@ -47,7 +51,7 @@ export class Debrief {
       return b;
     });
     const tm = el('div', 'card-timer', undefined, card); this.timer = el('i', undefined, undefined, tm);
-    el('div', 'card-skip', u.hint, card);
+    this.hintEl = el('div', 'card-skip', u.hint, card);
     this.paint();
   }
 
@@ -70,20 +74,24 @@ export class Debrief {
       else if (left <= 0) this.answer(-1, 0, true);
     } else if (this.phase === 'result') {
       const skip = pads.some((p) => p.aDown);
-      if (this.t >= RESULT_S || (skip && this.t > 0.8)) { this.phase = 'off'; this.root.hidden = true; this.root.replaceChildren(); if (this.result) this.onDone?.(this.result); }
+      const ok = this.result?.correct ?? true;
+      if (this.t >= (ok ? RESULT_S : WRONG_AUTO_S) || (skip && this.t > (ok ? 0.8 : WRONG_MIN_S))) { this.phase = 'off'; this.root.hidden = true; this.root.replaceChildren(); if (this.result) this.onDone?.(this.result); }
     }
   }
 
   private answer(k: number, pilot: number, timedOut: boolean) {
     const q = this.q!, u = content.debriefUi;
     const correct = k >= 0 && this.order[k] === q.answer;
-    this.result = { correct, pilot, timedOut };
+    this.result = { correct, pilot, timedOut, choice: k >= 0 ? this.order[k] : -1 };
     this.phase = 'result'; this.t = 0;
     this.btns.forEach((b, i) => { b.classList.remove('sel'); b.classList.toggle('right', this.order[i] === q.answer); b.classList.toggle('wrong', i === k && !correct); b.disabled = true; });
     const card = this.root.firstElementChild as HTMLElement;
     const res = el('div', 'debrief-result ' + (correct ? 'ok' : 'no'), undefined, card);
     el('b', undefined, correct ? `${u.correct}  ${u.bonus}` : timedOut ? u.timeout : u.wrong, res);
+    if (!correct) el('span', 'debrief-right', `${u.answer}: ${q.choices[q.answer]}`, res);
     el('span', undefined, q.why, res);
+    if (!correct && this.comebackNote) el('span', 'debrief-back', this.comebackNote, res);
+    if (this.hintEl) { this.hintEl.textContent = correct ? u.nextRight : u.next; card.appendChild(this.hintEl); }
     if (this.timer) this.timer.style.transform = 'scaleX(0)';
   }
 }

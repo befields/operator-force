@@ -396,7 +396,8 @@ export class World {
     this.emit({ type: 'kill', name: e.def.name, boss: e.boss });
   }
 
-  bomb(p: Pilot) {
+  /** Playbook Strike (and a right tool call, with emit = false: no bomb event, so no kit side effects). */
+  bomb(p: Pilot, emit = true) {
     toWorld(this.geom, p.x, p.y, _w, 0.2);
     this.shock.start(_w, this.geom.N);
     this.bolts.clear();
@@ -406,7 +407,7 @@ export class World {
       if (!this.onScreen(e.x, e.y, 0.5)) continue;
       if (e.boss) this.damage(e, 10, p.id, false, 'bomb'); else this.damage(e, 14, p.id, false, 'bomb');
     }
-    this.emit({ type: 'bomb', pilot: p.id });
+    if (emit) this.emit({ type: 'bomb', pilot: p.id });
   }
 
   private collide() {

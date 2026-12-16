@@ -1,8 +1,10 @@
 import { el } from './dom';
 
-export interface CardSpec { kind: 'intro' | 'kit' | 'clear' | 'complete'; seconds: number; build(root: HTMLElement): void }
+/** Seconds a card ignores the fire button, so a held or mashed fire can't skip it unread. */
+export const CARD_LOCK_S = 1.5;
+export interface CardSpec { kind: 'intro' | 'kit' | 'clear' | 'complete' | 'report'; seconds: number; build(root: HTMLElement): void }
 
-/** Calm-moment cards (stage intro, kit card, stage clear) centered in the playfield; skippable with A. */
+/** Calm-moment cards (stage intro, kit card, stage clear, end report) centered in the playfield; skippable with A after CARD_LOCK_S. */
 export class Cards {
   readonly root: HTMLElement;
   private queue: CardSpec[] = [];
@@ -20,12 +22,14 @@ export class Cards {
   }
   get active() { return !!this.cur; }
   get kind() { return this.cur?.kind ?? null; }
+  /** cards left after the current one */
+  get left() { return this.queue.length; }
   /** returns true when the whole queue has finished */
   update(dt: number, skip: boolean): boolean {
     if (!this.cur) return true;
     this.t += dt;
     if (this.bar) this.bar.style.transform = `scaleX(${Math.max(0, 1 - this.t / this.cur.seconds)})`;
-    if ((skip && this.t > 0.35) || this.t >= this.cur.seconds) this.next();
+    if ((skip && this.t > CARD_LOCK_S) || this.t >= this.cur.seconds) this.next();
     return !this.cur;
   }
   clear() { this.queue = []; this.cur = null; this.root.replaceChildren(); this.root.hidden = true; }
