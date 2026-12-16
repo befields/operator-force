@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './base';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 test('pause: Esc/P toggle, auto-pause on focus loss, click to resume', async ({ page }) => {
