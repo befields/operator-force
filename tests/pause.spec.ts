@@ -12,10 +12,11 @@ test('pause: Esc/P toggle, auto-pause on focus loss, click to resume', async ({ 
   // waits (up to 15 s) for the pause state to change, then checks it exactly as before.
   const paused = () => st().then((s) => s.paused);
   const st = () => page.evaluate(() => { const o = (window as any).__of; const s = o.state(); return { x: s.p1?.x, t: s.t, paused: !(document.querySelector('.hud-paused') as HTMLElement).hidden, why: !(document.querySelector('.hud-paused-why') as HTMLElement).hidden }; });
-  await page.keyboard.press('Space'); await page.waitForTimeout(1500);
-  for (let i = 0; i < 3; i++) { await page.keyboard.press('Space'); await page.waitForTimeout(800); }
+  // Start a run the way the other specs do. Pressing Space through the menus on a timer failed on
+  // slow runners, when a press landed while a menu was still coming up; the menus have their own tests.
+  await page.evaluate(() => { const o = (window as any).__of; o.start('vertical'); o.skipCards(); });
   // a run is under way before focus is lost
-  await expect.poll(() => page.evaluate(() => { try { (window as any).__of.state(); return true; } catch { return false; } }), { timeout: 30_000 }).toBe(true);
+  await expect.poll(() => page.evaluate(() => { try { return (window as any).__of.state().stage !== 'intro'; } catch { return false; } }), { timeout: 30_000 }).toBe(true);
   // simulate losing focus (as when the embedding page takes it)
   await page.evaluate(() => window.dispatchEvent(new Event('blur')));
   await expect.poll(paused, { timeout: 15_000 }).toBe(true);
