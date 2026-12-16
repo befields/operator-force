@@ -587,7 +587,7 @@
     },
     "uptime.shell": {
       "title": "SHELL | RHEL IMAGE MODE",
-      "body": "Image mode ships the OS as a container image and updates it in one atomic step. Heavy, piercing.",
+      "body": "Image mode ships the OS as a container image, with updates you can roll back. Heavy, piercing.",
       "icon": "image-mode"
     },
     "uptime.tank": {
