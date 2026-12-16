@@ -65,7 +65,7 @@ jobs:
   e2e:
     name: Browser tests (${{ matrix.group }})
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -80,15 +80,8 @@ jobs:
             specs: tests/phase4.spec.ts
           - group: audio
             specs: tests/phase5.spec.ts
-          - group: stages s1 and s2
+          - group: all six stages
             specs: tests/phase6.spec.ts
-            stages: s1,s2
-          - group: stages s3 and s4
-            specs: tests/phase6.spec.ts
-            stages: s3,s4
-          - group: stages s5 and s6
-            specs: tests/phase6.spec.ts
-            stages: s5,s6
           - group: HUD, readability and accessibility
             specs: tests/phase7.spec.ts
           - group: full run
@@ -116,12 +109,9 @@ jobs:
       - name: Run the Playwright specs in headless Chrome
         env:
           CHROME_PATH: /usr/bin/google-chrome
-          STAGES: ${{ matrix.stages }}
           GLB_TEST: ${{ matrix.glb }}
           SPECS: ${{ matrix.specs }}
-        run: |
-          if [ -z "$STAGES" ]; then unset STAGES; fi
-          npx playwright test $SPECS
+        run: npx playwright test $SPECS
       - name: Keep screenshots and test output
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

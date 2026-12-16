@@ -4,10 +4,15 @@ import { resolve } from 'node:path';
 test('pause: Esc/P toggle, auto-pause on focus loss, click to resume', async ({ page }) => {
   test.setTimeout(240000);
   await page.setViewportSize({ width: 1280, height: 720 });
-  await page.goto(pathToFileURL(resolve('dist/operator-force.html')).href); await page.waitForTimeout(1500);
+  await page.goto(pathToFileURL(resolve('dist/operator-force.html')).href);
+  // wait for the game itself rather than a fixed time: on a slower machine the title is not up after 1.5 s
+  await page.waitForFunction(() => (window as any).__of?.ready === true, null, { timeout: 60_000 });
+  await page.waitForTimeout(1500);
   const st = () => page.evaluate(() => { const o = (window as any).__of; const s = o.state(); return { x: s.p1?.x, t: s.t, paused: !(document.querySelector('.hud-paused') as HTMLElement).hidden, why: !(document.querySelector('.hud-paused-why') as HTMLElement).hidden }; });
   await page.keyboard.press('Space'); await page.waitForTimeout(1500);
   for (let i = 0; i < 3; i++) { await page.keyboard.press('Space'); await page.waitForTimeout(800); }
+  // a run is under way before focus is lost
+  await expect.poll(() => page.evaluate(() => { try { (window as any).__of.state(); return true; } catch { return false; } }), { timeout: 30_000 }).toBe(true);
   // simulate losing focus (as when the embedding page takes it)
   await page.evaluate(() => window.dispatchEvent(new Event('blur')));
   await page.waitForTimeout(500);
