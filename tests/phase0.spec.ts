@@ -30,6 +30,8 @@ test('built file makes zero network requests and has CSP', async ({ page }) => {
   const csp = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content');
   expect(csp).toContain("connect-src 'none'");
   expect(csp).toContain("default-src 'none'");
+  expect(csp, 'scripts and styles allowed by hash, not unsafe-inline').not.toContain('unsafe-inline');
+  expect(csp).toMatch(/script-src 'sha256-[A-Za-z0-9+/=]+';/);
 });
 
 test('fonts are inlined and loaded', async ({ page }) => {

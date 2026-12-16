@@ -7,7 +7,7 @@ Scope: `dist/operator-force.html` v1.0.0. It is one offline HTML file with no se
 | Area | Status | Evidence |
 |---|---|---|
 | Network requests | None | `tests/phase0.spec.ts` "built file makes zero network requests" intercepts every request: only the file itself, `data:` and `blob:` are allowed. `tests/glb.spec.ts` repeats this with an embedded model. |
-| Content Security Policy | Strict, as specified | CSP meta in `index.html`; checked in `tests/phase0.spec.ts`. |
+| Content Security Policy | Strict, scripts and styles by hash | CSP meta in `index.html`, hashed by `scripts/postbuild.mjs`; checked in `tests/phase0.spec.ts`. |
 | Code injection (eval, `new Function`, string timers) | None in app code | `npm run lint:security`: `no-eval`, `no-implied-eval` and `no-new-func` are errors, and there are 0 errors. Three.js uses none of these at runtime. |
 | HTML injection | No `innerHTML` with any data | All text goes through `textContent` (`src/ui/dom.ts`). The lint bans `innerHTML`, `outerHTML` and `insertAdjacentHTML` as errors, and there are 0 hits. |
 | Imported data | Validated | Score import: size cap (256 KB) before reading, JSON parse, allow-listed keys, type and range checks, name rules, max records, per-record checksum (`src/data/scores.ts`). Settings and remapped keys are re-sanitized on every load and save (`src/data/settings.ts`). Covered by `tests/unit/data.spec.ts` and the admin test in `tests/phase4.spec.ts`. |
@@ -17,13 +17,23 @@ Scope: `dist/operator-force.html` v1.0.0. It is one offline HTML file with no se
 
 ## CSP
 
+`index.html` (used by the dev server, which injects styles):
+
 ```
 default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:;
 media-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'
 ```
 
-- **What matches the brief:** the policy is exactly the one in the brief. It adds `base-uri 'none'` and `form-action 'none'`; both only tighten it.
-- **`'unsafe-inline'` for scripts and styles:** needed because the single-file build inlines the bundle. There is no other script source, and `connect-src 'none'` blocks exfiltration even if a script were injected.
+The built files: `scripts/postbuild.mjs` replaces `'unsafe-inline'` with the SHA-256 hashes of the one inlined script and the one inlined stylesheet, so nothing else can run or style the page:
+
+```
+default-src 'none'; script-src 'sha256-...'; style-src 'sha256-...'; img-src data: blob:;
+media-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'
+```
+
+- **What matches the brief:** the policy starts from the one in the brief. It adds `base-uri 'none'` and `form-action 'none'` and swaps `'unsafe-inline'` for hashes in the build; all three only tighten it. Inline styles set from code go through the CSSOM (`element.style`), which a CSP does not restrict.
+- **Checked:** `tests/phase0.spec.ts` fails if the built policy allows `'unsafe-inline'` or loses `default-src 'none'` or `connect-src 'none'`, and the whole browser suite fails on any page error, so a wrong hash cannot slip through.
+- **`frame-ancestors`:** only works as a response header, so it is the host's job; the OWASP ZAP rule that asks for it is ignored in `.zap/rules.tsv` for that reason.
 - **No `'unsafe-eval'`:** nothing needs it.
 - **Optional GLB models:** these are parsed from memory with GLTFLoader. Their textures load through `<img>` with `blob:` URLs, which `img-src blob:` allows. The default ImageBitmapLoader would `fetch()` those URLs and be blocked by `connect-src 'none'`, so it is replaced (`src/render/glb.ts`). The CSP needed no change.
 

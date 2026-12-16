@@ -1,10 +1,24 @@
 // Post-build: rename to dist/operator-force.html (or, with --open, the general edition
-// dist/operator-force-open.html) and audit the single file.
-import { readFileSync, readdirSync, renameSync, existsSync, statSync } from 'node:fs';
+// dist/operator-force-open.html), swap 'unsafe-inline' in the CSP for hashes of the inlined
+// script and style, and audit the single file.
+import { readFileSync, writeFileSync, readdirSync, renameSync, existsSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 const open = process.argv.includes('--open');
 const src = 'dist/index.html', dst = open ? 'dist/operator-force-open.html' : 'dist/operator-force.html';
 if (existsSync(src)) renameSync(src, dst);
-const html = readFileSync(dst, 'utf8');
+let html = readFileSync(dst, 'utf8');
+// The dev server injects styles, so index.html allows 'unsafe-inline'. The built file holds exactly
+// the inlined bundle and stylesheet, so its policy allows only those, by SHA-256 hash.
+const sha = (s) => `'sha256-${createHash('sha256').update(s, 'utf8').digest('base64')}'`;
+const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+const styles = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]);
+const cspMeta = /(<meta http-equiv="Content-Security-Policy" content=")([^"]*)(")/;
+if (!scripts.length || !cspMeta.test(html)) { console.error('[postbuild] FAIL: no inline script or no CSP meta tag'); process.exit(1); }
+html = html.replace(cspMeta, (_, a, policy, b) => a + policy
+  .replace("script-src 'self' 'unsafe-inline'", `script-src ${scripts.map(sha).join(' ')}`)
+  .replace("style-src 'unsafe-inline'", `style-src ${styles.map(sha).join(' ')}`) + b);
+if (html.match(cspMeta)[2].includes('unsafe-inline')) { console.error('[postbuild] FAIL: the CSP still allows unsafe-inline'); process.exit(1); }
+writeFileSync(dst, html);
 const size = statSync(dst).size;
 const scheme = /\b(?:https?|wss?|ftp):\/\//gi;
 const hits = [...html.matchAll(scheme)].map((m) => html.slice(Math.max(0, m.index - 40), m.index + 60).replace(/\s+/g, ' '));
