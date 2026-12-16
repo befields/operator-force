@@ -17,6 +17,9 @@ test('pause: Esc/P toggle, auto-pause on focus loss, click to resume', async ({ 
   await page.evaluate(() => { const o = (window as any).__of; o.start('vertical'); o.skipCards(); });
   // a run is under way before focus is lost
   await expect.poll(() => page.evaluate(() => { try { return (window as any).__of.state().stage !== 'intro'; } catch { return false; } }), { timeout: 30_000 }).toBe(true);
+  // ...and actually running: keys are read only inside the game loop, and on a software-rendered runner the first
+  // frames of a run (compiling the scene) can take many seconds, so wait for game time to move before any key press.
+  await expect.poll(() => st().then((s) => s.t), { timeout: 90_000 }).toBeGreaterThan(0.3);
   // simulate losing focus (as when the embedding page takes it)
   await page.evaluate(() => window.dispatchEvent(new Event('blur')));
   await expect.poll(paused, { timeout: 15_000 }).toBe(true);
