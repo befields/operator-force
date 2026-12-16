@@ -45,6 +45,16 @@ export function buildBindings(map?: KeyMap | null): { p1: Binding; p2: Binding }
 }
 function clone(b: Binding): Binding { const o = {} as Binding; for (const k of Object.keys(b) as (keyof Binding)[]) o[k] = [...b[k]]; return o; }
 
+/** Connected gamepads, or an empty list when the API is missing or throws. */
+function readGamepads(): (Gamepad | null)[] {
+  try {
+    return navigator.getGamepads ? [...navigator.getGamepads()] : [];
+  } catch {
+    // blocked by a permissions policy (an embed without allow="gamepad", headless Chrome on file://)
+    return [];
+  }
+}
+
 export class Input {
   readonly pads: [PadState, PadState] = [blank(), blank()];
   p2Joined = false;
@@ -80,7 +90,7 @@ export class Input {
 
   poll(): void {
     const any = this.anyKey; this.anyKey = false;
-    const gps = (navigator.getGamepads ? [...navigator.getGamepads()] : []).filter((g): g is Gamepad => !!g && g.connected);
+    const gps = readGamepads().filter((g): g is Gamepad => !!g && g.connected);
     for (let p = 0; p < 2; p++) {
       const s = this.pads[p]; const map = p === 0 ? this.kb.p1 : this.kb.p2;
       let x = 0, y = 0, a = false, b = false, c = false, st = false, src: PadState['source'] = 'none';

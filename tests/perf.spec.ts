@@ -1,4 +1,4 @@
-import { test } from '@playwright/test';
+import { test } from './base';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { writeFileSync } from 'node:fs';
