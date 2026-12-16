@@ -56,4 +56,4 @@ Bosses are assembled from several parts and cannot be replaced by a single GLB.
 - See `SECURITY_REVIEW.md` for the OWASP-based review and `docs/AUDIO.md` for the audio design.
 
 ## Credits and licences
-See `LICENSES.json`. The Red Hat logo and product icons are official Red Hat brand assets used unmodified; the general edition leaves them all out. Fonts are Red Hat Display and Red Hat Mono (SIL Open Font License). All music and sound effects are synthesized in code.
+The code, original art, models, music, sound effects and text are licensed under the Apache License 2.0 (see `LICENSE`); see `CONTRIBUTING.md` to help. Not covered: the official Red Hat logo and Red Hat product icons in `src/assets/` (Red Hat trademarks); the Red Hat fonts (SIL Open Font License 1.1); three.js and the other packages listed in `LICENSES.json`, under their own licences. See `LICENSES.json`. The Red Hat logo and product icons are official Red Hat brand assets used unmodified; the general edition leaves them all out. Fonts are Red Hat Display and Red Hat Mono (SIL Open Font License). All music and sound effects are synthesized in code.
