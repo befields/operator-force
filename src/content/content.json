@@ -1,0 +1,1088 @@
+{
+  "meta": {
+    "contentVersion": "0.6.0",
+    "reviewedBy": "",
+    "reviewedOn": "",
+    "notes": "All player-facing copy lives here. Product claims must be reviewed by a Red Hat SA before booth use.",
+    "reviewNote": "Set reviewedBy (name) and reviewedOn (YYYY-MM-DD) after a Red Hat SA checks every product claim in this file."
+  },
+  "title": {
+    "gameName": "OPERATOR FORCE",
+    "series": "Open Source Tech Arcade",
+    "tagline": "Take back hybrid infrastructure from The Sprawl.",
+    "pressStart": "PRESS FIRE TO START",
+    "pressStartTouch": "TAP TO START",
+    "buildLabel": "v1.0",
+    "footer": "1P / 2P CO-OP"
+  },
+  "hud": {
+    "p1Name": "HATBOT",
+    "p2Name": "SILVER",
+    "hiScore": "HI SCORE",
+    "p2Join": "2P PRESS FIRE TO JOIN",
+    "paused": "PAUSED",
+    "pausedHint": "Click here, or press Esc or P, to resume",
+    "pausedAuto": "Paused because the game lost focus.",
+    "rotateHint": "Rotate your device for the best view",
+    "boss": "BOSS",
+    "warning": "WARNING",
+    "techTip": "TECH TIP"
+  },
+  "stages": {
+    "test": {
+      "vertical": {
+        "no": "STAGE 1",
+        "name": "EDGE SKIES"
+      },
+      "horizontal": {
+        "no": "STAGE 4",
+        "name": "INSIDE THE SPRAWL"
+      }
+    },
+    "s1": {
+      "no": "STAGE 1",
+      "name": "EDGE SKIES",
+      "intro": {
+        "problem": "Remote devices are hard to update and secure, and some have been hijacked.",
+        "tool": "Red Hat Device Edge and Red Hat Edge Manager."
+      },
+      "midboss": {
+        "name": "SIGNAL JAMMER",
+        "hint": "Destroy the relay nodes to drop its shield."
+      },
+      "boss": {
+        "name": "ROGUE RELAY",
+        "p1": "Knock out the turrets.",
+        "p2": "Armor up. Only the charged AI Beam can break it: hold {C}, then release.",
+        "p3": "Core exposed. Finish it."
+      },
+      "warning": "WARNING: SIGNAL APPROACHING",
+      "icons": [
+        "device-edge",
+        "edge-manager"
+      ]
+    },
+    "s4": {
+      "no": "STAGE 4",
+      "name": "INSIDE THE SPRAWL",
+      "label": "STAGE 4 | INSIDE THE SPRAWL",
+      "intro": {
+        "problem": "Legacy VM sprawl: old virtual machines tangled across separate tools and teams.",
+        "tool": "Red Hat OpenShift Virtualization: run VMs and containers on one platform."
+      },
+      "boss": {
+        "name": "THE TANGLE",
+        "p1": "Armor parts only for the charged AI Beam (hold {C}).",
+        "p2": "Armor parts only for the charged AI Beam (hold {C}). Weak point exposed.",
+        "p3": "The eye is open. Hit it now."
+      },
+      "warning": "WARNING: SPRAWL CORE AHEAD",
+      "icons": [
+        "openshift-virtualization",
+        "openshift"
+      ],
+      "midboss": {
+        "name": "SNAPSHOT HOARDER",
+        "hint": "Shoot the snapshot pods it keeps spawning, then its core."
+      }
+    },
+    "s2": {
+      "no": "STAGE 2",
+      "name": "DATA CENTER RUN",
+      "label": "STAGE 2 | DATA CENTER RUN",
+      "intro": {
+        "problem": "Unpatched servers and configuration drift across the data center.",
+        "tool": "Red Hat Enterprise Linux, kept patched at scale with Red Hat Satellite and Red Hat Lightspeed."
+      },
+      "midboss": {
+        "name": "THERMAL RUNAWAY",
+        "hint": "Shoot the vents while they are open."
+      },
+      "boss": {
+        "name": "THE DRIFT ENGINE",
+        "p1": "Its armor plates drift out of line. Hit the gaps.",
+        "p2": "Patched armor: only RIPPLE or LASER rounds break it.",
+        "p3": "Core out of sync. Finish it."
+      },
+      "warning": "WARNING: CONFIG DRIFT DETECTED",
+      "icons": [
+        "rhel",
+        "satellite",
+        "lightspeed"
+      ]
+    },
+    "s3": {
+      "no": "STAGE 3",
+      "name": "CLOUD STORM",
+      "intro": {
+        "problem": "Clusters scattered across clouds, with no single point of control.",
+        "tool": "Red Hat OpenShift, managed together with Red Hat Advanced Cluster Management."
+      },
+      "midboss": {
+        "name": "SPLIT BRAIN",
+        "hint": "Two halves, no single control point. Take both down close together."
+      },
+      "boss": {
+        "name": "STORM CELL",
+        "p1": "Break the storm front.",
+        "p2": "It split into 3 cloud-cells. Take them down in turn.",
+        "p3": "Last cell is shielded. A Playbook Strike ({B}) breaks it."
+      },
+      "warning": "WARNING: STORM CELL FORMING",
+      "icons": [
+        "openshift",
+        "acm"
+      ]
+    },
+    "s5": {
+      "no": "STAGE 5",
+      "name": "SUPPLY CHAIN GAUNTLET",
+      "intro": {
+        "problem": "Tampered dependencies slip into builds and look just like the real thing.",
+        "tool": "Trusted software supply chain: sign, verify and track what you ship."
+      },
+      "midboss": {
+        "name": "TAMPERED BUILD",
+        "hint": "The press stamps counterfeit parts. Hit the glowing die."
+      },
+      "boss": {
+        "name": "THE COUNTERFEIT",
+        "disguise": "ALLY ESCORT?",
+        "p0": "Unsigned ship. Check the signature.",
+        "p1": "Revealed: a counterfeit. Destroy its guns.",
+        "p2": "Armored: only the charged AI Beam breaks it (hold {C}).",
+        "p3": "Core exposed. Finish it."
+      },
+      "warning": "WARNING: UNSIGNED CONTACT",
+      "icons": [
+        "trusted-artifact-signer",
+        "openshift-pipelines",
+        "trusted-profile-analyzer"
+      ]
+    },
+    "s6": {
+      "no": "STAGE 6",
+      "name": "THE CORE",
+      "label": "STAGE 6 | THE CORE",
+      "intro": {
+        "problem": "Shadow AI: models running with no oversight or lifecycle.",
+        "tool": "Red Hat AI: Red Hat OpenShift AI and Red Hat Enterprise Linux AI."
+      },
+      "midboss": {
+        "name": "SHADOW MODEL",
+        "hint": "An unmanaged model copies your moves. Break its mirror nodes."
+      },
+      "boss": {
+        "name": "THE BLACK BOX",
+        "p1": "Sealed. Open it plate by plate: hit the lit plate.",
+        "p2": "Hardened plate: only the charged AI Beam opens it (hold {C}).",
+        "p3": "It surrounds you. Hit the core."
+      },
+      "warning": "WARNING: UNMANAGED MODEL CORE",
+      "icons": [
+        "red-hat-ai"
+      ]
+    }
+  },
+  "controls": {
+    "touchA": "FIRE",
+    "touchB": "B",
+    "touchC": "BEAM",
+    "touchPause": "II"
+  },
+  "kits": {
+    "wingman": {
+      "name": "WINGMAN KIT",
+      "rules": [
+        "P items raise your shot level and enroll a helper (up to 4).",
+        "Hold {C} to charge the AI Beam, release to fire it. It needs at least one helper.",
+        "{B} fires a Playbook Strike that clears bullets and small enemies."
+      ],
+      "controls": [
+        "{A}: fire (hold for autofire)",
+        "Hold {C}: charge AI Beam",
+        "{B}: Playbook Strike"
+      ],
+      "skip": "Press {A} to start",
+      "hud": {
+        "loadout": "LOADOUT",
+        "shot": "SHOT LEVEL | P ITEMS",
+        "helpers": "HELPERS | RED HAT EDGE MANAGER",
+        "charge": "CHARGE SHOT | RED HAT AI",
+        "chargeHint": "Hold {C} to charge. Needs at least one helper.",
+        "ready": "READY",
+        "charging": "CHARGING",
+        "firing": "FIRING",
+        "noHelper": "NEEDS HELPER",
+        "playbook": "PLAYBOOK STRIKE | {B}",
+        "lives": "LIVES",
+        "gold": "GOLD BARS",
+        "controls": "CONTROLS",
+        "stage": "STAGE",
+        "p2Status": {
+          "idle": "Flying",
+          "charging": "Charging AI Beam",
+          "firing": "Charge shot firing",
+          "down": "Respawning"
+        }
+      },
+      "icons": [
+        "edge-manager",
+        "red-hat-ai",
+        "ansible-playbooks"
+      ]
+    },
+    "pod": {
+      "name": "POD KIT",
+      "rules": [
+        "Crystals summon the Operator Pod and level it up: Basic Install, Full Lifecycle, Auto Pilot.",
+        "The pod blocks small bullets. {B} launches it; {B} again calls it back.",
+        "Hold {C} to charge the AI Beam, release to fire it. Pod lasers pause while you charge."
+      ],
+      "controls": [
+        "{A}: fire (hold for autofire)",
+        "Hold {C}: charge AI Beam",
+        "{B}: launch or recall pod"
+      ],
+      "skip": "Press {A} to start",
+      "hud": {
+        "loadout": "LOADOUT",
+        "beam": "BEAM | RED HAT AI",
+        "beamHint": "Hold {C} to charge. Pod lasers pause while charging; missiles keep firing.",
+        "idle": "READY",
+        "charging": "CHARGING",
+        "full": "FULL CHARGE",
+        "firing": "FIRING",
+        "lv": "LV",
+        "pod": "POD",
+        "podSub": "Operator Pod",
+        "bits": "BITS",
+        "bitsSub": "Service Mesh",
+        "missile": "MISSILE",
+        "missileSub": "Lightspeed",
+        "speed": "SPEED",
+        "speedSub": "Quarkus",
+        "on": "ON",
+        "off": "OFF",
+        "none": "--",
+        "lives": "LIVES",
+        "crystal": {
+          "red": "RED",
+          "blue": "BLUE",
+          "gold": "GOLD"
+        },
+        "levels": [
+          "Basic Install",
+          "Full Lifecycle",
+          "Auto Pilot"
+        ],
+        "p2Status": {
+          "idle": "Flying",
+          "charging": "Charging AI Beam",
+          "firing": "Charge shot firing",
+          "down": "Respawning"
+        }
+      },
+      "icons": [
+        "operator",
+        "openshift-service-mesh",
+        "quarkus",
+        "red-hat-ai"
+      ]
+    },
+    "meter": {
+      "name": "METER KIT",
+      "rules": [
+        "Capsules move the highlight one slot along the meter.",
+        "Press {B} to buy the highlighted upgrade. RIPPLE and LASER replace each other.",
+        "No bomb and no charge in this kit. Hold {A} to fire."
+      ],
+      "controls": [
+        "{A}: fire (hold for autofire)",
+        "{B}: buy highlighted upgrade"
+      ],
+      "skip": "Press {A} to start",
+      "hud": {
+        "loadout": "LOADOUT",
+        "lives": "LIVES",
+        "meter": "POWER METER",
+        "collect": "Collect capsules",
+        "buy": "{B}: BUY",
+        "auto": "AUTO-PICK ON",
+        "max": "MAX",
+        "slots": {
+          "speed": {
+            "name": "SPEED",
+            "sub": "Quarkus"
+          },
+          "missile": {
+            "name": "MISSILE",
+            "sub": "Lightspeed"
+          },
+          "ripple": {
+            "name": "RIPPLE",
+            "sub": "Satellite"
+          },
+          "laser": {
+            "name": "LASER",
+            "sub": "kpatch"
+          },
+          "replica": {
+            "name": "REPLICA",
+            "sub": "OpenShift scaling"
+          },
+          "shield": {
+            "name": "SHIELD",
+            "sub": "Adv. Cluster Security"
+          }
+        },
+        "p2Status": {
+          "idle": "Flying",
+          "charging": "Charging AI Beam",
+          "firing": "Charge shot firing",
+          "down": "Respawning"
+        }
+      },
+      "icons": [
+        "quarkus",
+        "lightspeed",
+        "satellite",
+        "rhel"
+      ]
+    },
+    "uptime": {
+      "name": "UPTIME KIT",
+      "rules": [
+        "Your uptime bar replaces lives. Hits and time drain it.",
+        "Shoot a POW to cycle it: Shotgun, 3-Way, Auto, Shell. Weapons are timed.",
+        "{B}: Playbook Strike (costs 8). Hold {A} and press {B}: failover loop, 2 per stage."
+      ],
+      "controls": [
+        "{A}: fire (hold for autofire)",
+        "{B}: Playbook Strike",
+        "Hold {A} + {B}: failover loop"
+      ],
+      "skip": "Press {A} to start",
+      "hud": {
+        "loadout": "LOADOUT",
+        "uptime": "UPTIME",
+        "uptimeHint": "At 0 you lose a credit.",
+        "weapon": "WEAPON",
+        "weapons": {
+          "twin": "TWIN GUNS",
+          "shotgun": "SHOTGUN",
+          "threeway": "3-WAY",
+          "auto": "AUTO",
+          "shell": "SHELL"
+        },
+        "powHint": "Shoot a POW to cycle it. The same weapon adds time.",
+        "sides": "SIDE FIGHTERS | ACM",
+        "playbook": "PLAYBOOK STRIKE | {B}",
+        "bombCost": "-8 UPTIME",
+        "loop": "FAILOVER LOOP | {A}+{B}",
+        "looping": "LOOPING",
+        "credits": "CREDITS",
+        "p2Status": {
+          "idle": "Flying",
+          "charging": "Charging AI Beam",
+          "firing": "Charge shot firing",
+          "down": "Respawning"
+        }
+      },
+      "icons": [
+        "openshift",
+        "acm",
+        "ansible-playbooks"
+      ]
+    },
+    "fullstack": {
+      "name": "FULL STACK KIT",
+      "rules": [
+        "Everything you've learned, working together.",
+        "Pod, crystals, bits, missiles and the AI Beam, plus the meter.",
+        "Capsules auto-buy meter upgrades. {B} launches or recalls the pod."
+      ],
+      "controls": [
+        "{A}: fire (hold for autofire)",
+        "Hold {C}: charge AI Beam",
+        "{B}: launch or recall pod"
+      ],
+      "skip": "Press {A} to start",
+      "hud": {
+        "loadout": "LOADOUT",
+        "beam": "BEAM | RED HAT AI",
+        "beamHint": "Hold {C} to charge. Pod lasers pause while charging; missiles keep firing.",
+        "idle": "READY",
+        "charging": "CHARGING",
+        "full": "FULL CHARGE",
+        "firing": "FIRING",
+        "lv": "LV",
+        "pod": "POD",
+        "podSub": "Operator Pod",
+        "bits": "BITS",
+        "bitsSub": "Service Mesh",
+        "missile": "MISSILE",
+        "missileSub": "Lightspeed",
+        "speed": "SPEED",
+        "speedSub": "Quarkus",
+        "on": "ON",
+        "off": "OFF",
+        "none": "--",
+        "lives": "LIVES",
+        "crystal": {
+          "red": "RED",
+          "blue": "BLUE",
+          "gold": "GOLD"
+        },
+        "levels": [
+          "Basic Install",
+          "Full Lifecycle",
+          "Auto Pilot"
+        ],
+        "p2Status": {
+          "idle": "Flying",
+          "charging": "Charging AI Beam",
+          "firing": "Charge shot firing",
+          "down": "Respawning"
+        }
+      },
+      "icons": [
+        "operator",
+        "red-hat-ai",
+        "quarkus",
+        "openshift"
+      ]
+    }
+  },
+  "techTips": {
+    "wingman.P": {
+      "title": "HELPER ENROLLED",
+      "body": "Red Hat Edge Manager enrolls edge devices into a managed fleet. Collect P items for up to 4 helpers.",
+      "icon": "edge-manager"
+    },
+    "wingman.beam": {
+      "title": "AI BEAM | RED HAT AI",
+      "body": "Red Hat AI helps you build and run AI models across hybrid cloud. Charge it, then release.",
+      "icon": "red-hat-ai"
+    },
+    "wingman.B": {
+      "title": "PLAYBOOK STRIKE | ANSIBLE",
+      "body": "Red Hat Ansible Automation Platform runs the same playbook everywhere at once, so fixes go out fast.",
+      "icon": "ansible-playbooks"
+    },
+    "wingman.gold": {
+      "title": "GOLD BARS",
+      "body": "Bonus points. Hijacked relay platforms drop them when you take them down."
+    },
+    "pod.1": {
+      "title": "OPERATOR POD | BASIC INSTALL",
+      "body": "An OpenShift Operator runs software for you. Pod levels use names from the Operator Capability Model (the real model has 5 levels; we use 3).",
+      "icon": "operator"
+    },
+    "pod.2": {
+      "title": "OPERATOR POD | FULL LIFECYCLE",
+      "body": "Level 2: the pod now fires your crystal's laser when attached, like an Operator handling the full app lifecycle.",
+      "icon": "operator"
+    },
+    "pod.3": {
+      "title": "OPERATOR POD | AUTO PILOT",
+      "body": "Level 3 pod. Like an OpenShift Operator on Auto Pilot, it works on its own. Lasers are at full power.",
+      "icon": "operator"
+    },
+    "pod.red": {
+      "title": "RED CRYSTAL | TWIN BEAMS",
+      "body": "Attached pod fires a forward pair of red and white beams.",
+      "icon": "operator"
+    },
+    "pod.blue": {
+      "title": "BLUE CRYSTAL | BOUNCE BEAMS",
+      "body": "One forward beam plus two 45-degree beams that bounce off walls.",
+      "icon": "operator"
+    },
+    "pod.gold": {
+      "title": "GOLD CRYSTAL | CRAWL BEAMS",
+      "body": "Beams fire up and down, then crawl along the floor and ceiling.",
+      "icon": "operator"
+    },
+    "pod.bit": {
+      "title": "SIDECAR BITS | OPENSHIFT SERVICE MESH",
+      "body": "Sidecars ride alongside your workload and handle its traffic. Newer mesh versions can also run without sidecars.",
+      "icon": "openshift-service-mesh"
+    },
+    "pod.missile": {
+      "title": "MISSILES | RED HAT LIGHTSPEED",
+      "body": "Formerly Red Hat Insights: finds problems in your systems before they hit you. Missiles keep firing while you charge."
+    },
+    "pod.speed": {
+      "title": "SPEED | QUARKUS",
+      "body": "Quarkus makes Java start fast and run light. Each pickup adds a speed level (up to 4).",
+      "icon": "quarkus"
+    },
+    "pod.beam": {
+      "title": "AI BEAM | RED HAT AI",
+      "body": "Two charge levels. The second is larger and breaks armor. Pod lasers pause while you charge.",
+      "icon": "red-hat-ai"
+    },
+    "pod.launch": {
+      "title": "POD LAUNCHED",
+      "body": "Press {B} again to call the pod back. It attaches to whichever side it touches.",
+      "icon": "operator"
+    },
+    "meter.capsule": {
+      "title": "CAPSULE",
+      "body": "Each capsule moves the highlight one slot. Press {B} to buy the highlighted upgrade."
+    },
+    "meter.capsuleAuto": {
+      "title": "CAPSULE | AUTO-PICK",
+      "body": "Each capsule moves the highlight. Booth mode buys upgrades for you in a sensible order."
+    },
+    "meter.speed": {
+      "title": "SPEED | QUARKUS",
+      "body": "Red Hat build of Quarkus: fast-starting Java for containers. Up to 4 levels.",
+      "icon": "quarkus"
+    },
+    "meter.missile": {
+      "title": "MISSILE | RED HAT LIGHTSPEED",
+      "body": "Formerly Insights: finds risks across your systems. Missiles hug floors and ceilings.",
+      "icon": "lightspeed"
+    },
+    "meter.ripple": {
+      "title": "RIPPLE | RED HAT SATELLITE",
+      "body": "Patch the whole fleet from one place. Wide rings. Replaces LASER.",
+      "icon": "satellite"
+    },
+    "meter.laser": {
+      "title": "LASER | KERNEL LIVE PATCHING",
+      "body": "kpatch applies critical fixes to a running RHEL kernel, no reboot. Piercing beam. Replaces RIPPLE.",
+      "icon": "rhel"
+    },
+    "meter.replica": {
+      "title": "REPLICA | OPENSHIFT SCALING",
+      "body": "Scale out: up to 3 replicas trail you and copy all your fire.",
+      "icon": "openshift"
+    },
+    "meter.shield": {
+      "title": "SHIELD | ADVANCED CLUSTER SECURITY",
+      "body": "Red Hat Advanced Cluster Security protects running workloads. Absorbs about 8 hits.",
+      "icon": "acs"
+    },
+    "uptime.pow": {
+      "title": "POW",
+      "body": "Restores 8 uptime. Shoot it before you grab it to turn it into a weapon."
+    },
+    "uptime.shotgun": {
+      "title": "SHOTGUN | SELINUX",
+      "body": "SELinux blocks actions a process should not take. Short blast that erases bullets.",
+      "icon": "rhel"
+    },
+    "uptime.threeway": {
+      "title": "3-WAY | RED HAT OPENSHIFT",
+      "body": "One platform that reaches across hybrid cloud. Three-direction spread.",
+      "icon": "openshift"
+    },
+    "uptime.auto": {
+      "title": "AUTO | STREAMS FOR APACHE KAFKA",
+      "body": "Red Hat streams for Apache Kafka moves events in real time. Rapid heavy rounds.",
+      "icon": "kafka"
+    },
+    "uptime.shell": {
+      "title": "SHELL | RHEL IMAGE MODE",
+      "body": "Image mode ships the OS as a container image and updates it in one atomic step. Heavy, piercing.",
+      "icon": "image-mode"
+    },
+    "uptime.tank": {
+      "title": "UPTIME TANK",
+      "body": "Three full POW cycles made a tank: +24 uptime."
+    },
+    "uptime.side": {
+      "title": "SIDE FIGHTERS | ACM",
+      "body": "Advanced Cluster Management brings in two escorts that add fire. They can be shot down.",
+      "icon": "acm"
+    },
+    "uptime.bomb": {
+      "title": "PLAYBOOK STRIKE | ANSIBLE",
+      "body": "Red Hat Ansible Automation Platform clears the screen. Costs 8 uptime here.",
+      "icon": "ansible-playbooks"
+    },
+    "uptime.loop": {
+      "title": "FAILOVER LOOP | ACM",
+      "body": "Workloads fail over between clusters; so do you. Brief invulnerability, 2 per stage.",
+      "icon": "acm"
+    },
+    "supply.P": {
+      "title": "PIPELINE WORKER | OPENSHIFT PIPELINES",
+      "body": "Each signed P item adds a pipeline worker that flies with you, up to 4.",
+      "icon": "openshift-pipelines"
+    },
+    "supply.signed": {
+      "title": "SIGNED | TRUSTED ARTIFACT SIGNER",
+      "body": "The glow marks a signed item: you can verify where it came from and that nobody changed it.",
+      "icon": "trusted-artifact-signer"
+    },
+    "supply.counterfeit": {
+      "title": "COUNTERFEIT!",
+      "body": "No signature glow: a fake that dropped mines. Verify before you trust.",
+      "icon": "trusted-profile-analyzer"
+    },
+    "fullstack.capsule": {
+      "title": "FULL STACK METER",
+      "body": "Capsules auto-buy meter upgrades: SPEED, LASER, REPLICA, SHIELD. Missiles come from the pod side."
+    }
+  },
+  "debrief": {
+    "s1": [
+      {
+        "q": "Which product enrolls and manages fleets of edge devices?",
+        "choices": [
+          "Red Hat Edge Manager",
+          "Red Hat Satellite",
+          "Red Hat Lightspeed",
+          "Red Hat Quay"
+        ],
+        "answer": 0,
+        "why": "Red Hat Edge Manager manages edge devices at scale: enrollment, updates and monitoring.",
+        "icon": "edge-manager"
+      },
+      {
+        "q": "What is Red Hat Device Edge built for?",
+        "choices": [
+          "Small, resource-constrained devices at the edge",
+          "Mainframe batch jobs",
+          "Desktop gaming",
+          "Email hosting"
+        ],
+        "answer": 0,
+        "why": "Red Hat Device Edge is a lightweight platform for small devices in the field.",
+        "icon": "device-edge"
+      },
+      {
+        "q": "Which product ran your Playbook Strike?",
+        "choices": [
+          "Red Hat Ansible Automation Platform",
+          "Red Hat OpenShift AI",
+          "Red Hat Developer Hub",
+          "Red Hat Service Interconnect"
+        ],
+        "answer": 0,
+        "why": "Ansible Automation Platform automates the same fix across many systems at once.",
+        "icon": "ansible-playbooks"
+      }
+    ],
+    "s4": [
+      {
+        "q": "Which product runs virtual machines and containers side by side on one platform?",
+        "choices": [
+          "Red Hat OpenShift Virtualization",
+          "Red Hat Device Edge",
+          "Red Hat Quay",
+          "Red Hat Developer Hub"
+        ],
+        "answer": 0,
+        "why": "OpenShift Virtualization runs VMs next to containers, managed with the same OpenShift tools.",
+        "icon": "openshift-virtualization"
+      },
+      {
+        "q": "What does an OpenShift Operator do?",
+        "choices": [
+          "Packages and runs an application for you, including upgrades",
+          "Encrypts your laptop",
+          "Designs your network cables",
+          "Sends marketing email"
+        ],
+        "answer": 0,
+        "why": "Operators encode operational knowledge so software installs, upgrades and heals itself on OpenShift.",
+        "icon": "operator"
+      },
+      {
+        "q": "In a service mesh, what is a sidecar?",
+        "choices": [
+          "A proxy that runs next to your workload and handles its traffic",
+          "A second monitor",
+          "A backup database",
+          "A billing report"
+        ],
+        "answer": 0,
+        "why": "Sidecar proxies manage traffic, security and telemetry for the service they sit beside.",
+        "icon": "openshift-service-mesh"
+      }
+    ],
+    "s2": [
+      {
+        "q": "Which feature applies critical fixes to a running RHEL kernel without a reboot?",
+        "choices": [
+          "Kernel live patching (kpatch)",
+          "Red Hat Satellite",
+          "Red Hat Quay",
+          "OpenShift Pipelines"
+        ],
+        "answer": 0,
+        "why": "RHEL kernel live patching (kpatch) applies critical kernel fixes with no reboot.",
+        "icon": "rhel"
+      },
+      {
+        "q": "Which product manages content and patching for many RHEL systems from one place?",
+        "choices": [
+          "Red Hat Satellite",
+          "Red Hat Device Edge",
+          "Red Hat OpenShift AI",
+          "Red Hat Quay"
+        ],
+        "answer": 0,
+        "why": "Red Hat Satellite manages content, patching and provisioning for RHEL fleets.",
+        "icon": "satellite"
+      },
+      {
+        "q": "What does Red Hat Lightspeed (formerly Insights) do for RHEL systems?",
+        "choices": [
+          "Finds risks and recommends fixes",
+          "Signs container images",
+          "Runs virtual machines",
+          "Builds Java apps"
+        ],
+        "answer": 0,
+        "why": "Red Hat Lightspeed analyzes your systems and flags risks with recommended fixes.",
+        "icon": "lightspeed"
+      }
+    ],
+    "s3": [
+      {
+        "q": "Which product manages many Kubernetes clusters across clouds from one place?",
+        "choices": [
+          "Red Hat Advanced Cluster Management",
+          "Red Hat Satellite",
+          "Red Hat Quay",
+          "Red Hat Device Edge"
+        ],
+        "answer": 0,
+        "why": "Advanced Cluster Management gives one control point for clusters across clouds: policy, apps and lifecycle.",
+        "icon": "acm"
+      },
+      {
+        "q": "What does Red Hat OpenShift give teams across hybrid cloud?",
+        "choices": [
+          "One consistent application platform",
+          "A single physical server",
+          "A desktop operating system",
+          "A spreadsheet tool"
+        ],
+        "answer": 0,
+        "why": "OpenShift runs the same way on-premises and in public clouds, so apps move without rework.",
+        "icon": "openshift"
+      },
+      {
+        "q": "The Shotgun erased bullets. Which Linux security feature was it named for?",
+        "choices": [
+          "SELinux",
+          "kpatch",
+          "Quarkus",
+          "Podman"
+        ],
+        "answer": 0,
+        "why": "SELinux enforces mandatory access control and blocks actions a process should not take.",
+        "icon": "rhel"
+      }
+    ],
+    "s5": [
+      {
+        "q": "What does a valid signature on a software artifact tell you?",
+        "choices": [
+          "Who built it, and that it was not changed",
+          "That it has no bugs",
+          "That it runs faster",
+          "That it is free"
+        ],
+        "answer": 0,
+        "why": "A signature lets you verify the artifact's origin and that nobody tampered with it after signing.",
+        "icon": "trusted-artifact-signer"
+      },
+      {
+        "q": "Which product signs and verifies software artifacts?",
+        "choices": [
+          "Red Hat Trusted Artifact Signer",
+          "Red Hat Satellite",
+          "Red Hat Edge Manager",
+          "Red Hat OpenShift AI"
+        ],
+        "answer": 0,
+        "why": "Red Hat Trusted Artifact Signer signs and verifies artifacts so you can check what you deploy.",
+        "icon": "trusted-artifact-signer"
+      },
+      {
+        "q": "Your helpers were pipeline workers. Which product runs CI/CD pipelines on OpenShift?",
+        "choices": [
+          "Red Hat OpenShift Pipelines",
+          "Red Hat Quay",
+          "Red Hat Lightspeed",
+          "Red Hat Device Edge"
+        ],
+        "answer": 0,
+        "why": "OpenShift Pipelines runs cloud-native CI/CD pipelines on OpenShift, based on Tekton.",
+        "icon": "openshift-pipelines"
+      }
+    ],
+    "s6": [
+      {
+        "q": "What is shadow AI?",
+        "choices": [
+          "Models used with no oversight or lifecycle",
+          "A dark mode for AI apps",
+          "AI that only runs at night",
+          "A backup copy of a model"
+        ],
+        "answer": 0,
+        "why": "Shadow AI means models and tools used outside governance: no tracking, updates or controls.",
+        "icon": "red-hat-ai"
+      },
+      {
+        "q": "Which product helps teams build, serve and monitor models on OpenShift?",
+        "choices": [
+          "Red Hat OpenShift AI",
+          "Red Hat Satellite",
+          "Red Hat Trusted Artifact Signer",
+          "Red Hat Edge Manager"
+        ],
+        "answer": 0,
+        "why": "Red Hat OpenShift AI manages the model lifecycle on OpenShift, across hybrid cloud.",
+        "icon": "red-hat-ai"
+      },
+      {
+        "q": "What is Red Hat Enterprise Linux AI for?",
+        "choices": [
+          "Developing and running foundation models on a server",
+          "Managing printers",
+          "Signing container images",
+          "Replacing a database"
+        ],
+        "answer": 0,
+        "why": "RHEL AI is a foundation model platform for developing, testing and running models on a server.",
+        "icon": "red-hat-ai"
+      }
+    ]
+  },
+  "cards": {
+    "problem": "PROBLEM",
+    "tool": "YOUR TOOL",
+    "kit": "NEW LOADOUT",
+    "skip": "Press {A} to skip",
+    "stageClear": "STAGE CLEAR",
+    "runComplete": "BOOTH RUN COMPLETE",
+    "finalScore": "FINAL SCORE",
+    "thanks": "Thanks for flying with the Open Source pilot corps.",
+    "next": "Press {A} to continue",
+    "gameOver": "GAME OVER",
+    "fullComplete": "FULL RUN COMPLETE",
+    "medals": "MEDALS",
+    "medalNames": {
+      "time": "TIME",
+      "gold": "GOLD",
+      "kills": "TARGETS"
+    },
+    "medalGold": "GOLD",
+    "medalSilver": "SILVER",
+    "medalNone": "--"
+  },
+  "debriefUi": {
+    "title": "DEBRIEF",
+    "timer": "TIME",
+    "correct": "CORRECT",
+    "wrong": "NOT QUITE",
+    "bonus": "+5,000",
+    "answer": "ANSWER",
+    "hint": "Move to choose, {A} to answer",
+    "timeout": "TIME UP"
+  },
+  "nameEntry": {
+    "title": "NEW HIGH SCORE",
+    "rank": "RANK",
+    "prompt": "Enter your name",
+    "rules": "3 to 10 characters: A to Z, 0 to 9, space, dash",
+    "del": "DEL",
+    "end": "END",
+    "space": "SPC",
+    "hintPad": "Move to pick, {A} to add, {B} to delete",
+    "hintKeys": "Type your name, Enter to finish",
+    "tooShort": "At least 3 characters",
+    "pilot": [
+      "1P HATBOT",
+      "2P SILVER"
+    ]
+  },
+  "scores": {
+    "title": "HIGH SCORES",
+    "booth": "BOOTH RUN",
+    "full": "FULL RUN",
+    "rank": "RANK",
+    "name": "NAME",
+    "score": "SCORE",
+    "stage": "STAGE",
+    "date": "DATE",
+    "empty": "No scores yet. Be the first.",
+    "memoryOnly": "Storage unavailable: scores are kept in memory only.",
+    "continue": "Press {A} to continue"
+  },
+  "howTo": {
+    "title": "HOW TO PLAY",
+    "lines": [
+      [
+        "Move",
+        "WASD / arrows by default (remap in admin), left stick, or the virtual stick"
+      ],
+      [
+        "{A}: fire",
+        "Tap to fire. Hold for autofire."
+      ],
+      [
+        "{C}: AI Beam",
+        "Hold to charge the AI Beam, release to fire it (Wingman, Pod and Full Stack kits)."
+      ],
+      [
+        "{B}: kit special",
+        "Each stage's kit decides: Playbook Strike, launch the Pod, and more."
+      ],
+      [
+        "2P co-op",
+        "Player 2 presses fire to join at any time (IJKL + Right Shift)."
+      ],
+      [
+        "Learn",
+        "Every power-up is a Red Hat product doing its real job. Read the tech tips."
+      ]
+    ],
+    "footer": "Press fire to start"
+  },
+  "attract": {
+    "demo": "DEMO PLAY",
+    "press": "PRESS FIRE TO PLAY"
+  },
+  "admin": {
+    "title": "ADMIN",
+    "close": "Close",
+    "mode": "Default mode",
+    "modes": {
+      "booth": "Booth Run (about 3 min)",
+      "full": "Full Run (stages 1 to 6)"
+    },
+    "difficulty": "Difficulty",
+    "difficulties": {
+      "booth": "Booth",
+      "normal": "Normal",
+      "arcade": "Arcade"
+    },
+    "attract": "Attract mode",
+    "idle": "Idle seconds before attract",
+    "music": "Music",
+    "sfx": "Sound effects",
+    "volume": "Volume",
+    "quality": "Quality",
+    "qualities": {
+      "auto": "Auto (measures the first 5 s)",
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "kiosk": "Kiosk mode (no exit hint, no right-click)",
+    "reduceFlash": "Reduce flashing",
+    "colorblind": "Colorblind-safe shapes",
+    "scores": "Scores",
+    "export": "Export scores (JSON)",
+    "import": "Import scores (JSON)",
+    "reset": "Reset scores",
+    "resetPrompt": "Type RESET to delete all scores",
+    "resetWord": "RESET",
+    "resetDone": "Scores reset.",
+    "importOk": "Imported {n} scores.",
+    "importErr": {
+      "too-large": "Rejected: file is over 256 KB.",
+      "not-json": "Rejected: not valid JSON.",
+      "bad-shape": "Rejected: not an Operator Force score file.",
+      "too-many": "Rejected: too many records.",
+      "bad-record": "Rejected: a record failed validation or its checksum.",
+      "read": "Rejected: the file could not be read."
+    },
+    "storageOff": "Storage unavailable: scores and settings are kept in memory only.",
+    "version": "Content version",
+    "open": "Open with Ctrl+Shift+A or 5 taps on the logo",
+    "exitHint": "Esc: pause. Ctrl+Shift+A: admin.",
+    "controls": "Controls (keyboard)",
+    "players": {
+      "p1": "P1",
+      "p2": "P2"
+    },
+    "actions": {
+      "up": "Up",
+      "down": "Down",
+      "left": "Left",
+      "right": "Right",
+      "a": "A (fire)",
+      "b": "B (special)",
+      "c": "C (AI Beam)",
+      "start": "Pause"
+    },
+    "pressKey": "Press a key (Esc cancels)",
+    "resetKeys": "Reset controls",
+    "keysHint": "Arrow keys stay as extra P1 movement keys. A key can only do one thing."
+  },
+  "audioUi": {
+    "music": "MUSIC",
+    "sfx": "SFX",
+    "volume": "VOL",
+    "keys": "M: music, N: sound effects"
+  },
+  "pickupLabels": {
+    "P": {
+      "text": "P · EDGE MANAGER",
+      "icon": "edge-manager"
+    },
+    "P-fake": {
+      "text": "P"
+    },
+    "B": {
+      "text": "B · PLAYBOOK",
+      "icon": "ansible-playbooks"
+    },
+    "crystal": {
+      "text": "CRYSTAL · OPERATOR",
+      "icon": "operator"
+    },
+    "bit": {
+      "text": "BIT · SERVICE MESH",
+      "icon": "openshift-service-mesh"
+    },
+    "missile": {
+      "text": "MISSILE · LIGHTSPEED",
+      "icon": "lightspeed"
+    },
+    "speed": {
+      "text": "SPEED · QUARKUS",
+      "icon": "quarkus"
+    },
+    "capsule": {
+      "text": "CAPSULE · POWER METER"
+    },
+    "pow-0": {
+      "text": "POW · +UPTIME"
+    },
+    "pow-1": {
+      "text": "SHOTGUN"
+    },
+    "pow-2": {
+      "text": "3-WAY"
+    },
+    "pow-3": {
+      "text": "AUTO"
+    },
+    "pow-4": {
+      "text": "SHELL"
+    },
+    "pow-5": {
+      "text": "UPTIME TANK"
+    },
+    "side": {
+      "text": "SIDE FIGHTERS · ACM",
+      "icon": "acm"
+    },
+    "gold": {
+      "text": "+500"
+    }
+  }
+}

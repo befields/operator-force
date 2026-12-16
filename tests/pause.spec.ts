@@ -1,0 +1,25 @@
+import { test, expect } from '@playwright/test';
+import { pathToFileURL } from 'node:url';
+import { resolve } from 'node:path';
+test('pause: Esc/P toggle, auto-pause on focus loss, click to resume', async ({ page }) => {
+  test.setTimeout(240000);
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto(pathToFileURL(resolve('dist/operator-force.html')).href); await page.waitForTimeout(1500);
+  const st = () => page.evaluate(() => { const o = (window as any).__of; const s = o.state(); return { x: s.p1?.x, t: s.t, paused: !(document.querySelector('.hud-paused') as HTMLElement).hidden, why: !(document.querySelector('.hud-paused-why') as HTMLElement).hidden }; });
+  await page.keyboard.press('Space'); await page.waitForTimeout(1500);
+  for (let i = 0; i < 3; i++) { await page.keyboard.press('Space'); await page.waitForTimeout(800); }
+  // simulate losing focus (as when the embedding page takes it)
+  await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+  await page.waitForTimeout(500);
+  const a = await st(); console.log('blurred', JSON.stringify(a)); expect(a.paused).toBe(true); expect(a.why).toBe(true);
+  await page.screenshot({ path: 'test-output/paused.jpg', type: 'jpeg', quality: 70 });
+  await page.locator('.hud-paused').click();
+  await page.waitForTimeout(500);
+  const b = await st(); console.log('clicked', JSON.stringify(b)); expect(b.paused).toBe(false);
+  await page.keyboard.press('Escape'); await page.waitForTimeout(800);
+  const c = await st(); expect(c.paused).toBe(true); expect(c.why).toBe(false);
+  await page.keyboard.press('KeyP'); await page.waitForTimeout(800);
+  const d = await st(); expect(d.paused).toBe(false);
+  await page.keyboard.down('ArrowRight'); await page.waitForTimeout(1000); await page.keyboard.up('ArrowRight');
+  const e = await st(); console.log('moved', JSON.stringify(d), JSON.stringify(e)); expect(e.x).not.toBe(d.x);
+});

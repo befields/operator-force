@@ -1,0 +1,7 @@
+/* Red Hat Display + Red Hat Mono (SIL OFL 1.1), latin subset, woff2 only. Inlined as data: URIs at build. */
+@font-face { font-family: 'Red Hat Display'; font-style: normal; font-weight: 400; font-display: block; src: url(../../node_modules/@fontsource/red-hat-display/files/red-hat-display-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Red Hat Display'; font-style: normal; font-weight: 500; font-display: block; src: url(../../node_modules/@fontsource/red-hat-display/files/red-hat-display-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Red Hat Display'; font-style: normal; font-weight: 700; font-display: block; src: url(../../node_modules/@fontsource/red-hat-display/files/red-hat-display-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Red Hat Display'; font-style: normal; font-weight: 900; font-display: block; src: url(../../node_modules/@fontsource/red-hat-display/files/red-hat-display-latin-900-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Red Hat Mono'; font-style: normal; font-weight: 400; font-display: block; src: url(../../node_modules/@fontsource/red-hat-mono/files/red-hat-mono-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Red Hat Mono'; font-style: normal; font-weight: 600; font-display: block; src: url(../../node_modules/@fontsource/red-hat-mono/files/red-hat-mono-latin-600-normal.woff2) format('woff2'); }

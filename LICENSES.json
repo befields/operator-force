@@ -1,0 +1,44 @@
+{
+  "note": "Third-party material inlined into dist/operator-force.html (v1.0.0). Dev-only tools (Vite, Playwright, TypeScript, ESLint) are not shipped in the file.",
+  "components": [
+    {
+      "name": "three",
+      "version": "0.187.0",
+      "license": "MIT",
+      "use": "3D rendering engine and post-processing passes",
+      "source": "npm package three"
+    },
+    {
+      "name": "Red Hat Display",
+      "version": "@fontsource/red-hat-display 5.3.1",
+      "license": "OFL-1.1",
+      "use": "UI typeface, latin subset, weights 400/500/700/900, woff2",
+      "source": "npm package @fontsource/red-hat-display"
+    },
+    {
+      "name": "Red Hat Mono",
+      "version": "@fontsource/red-hat-mono 5.3.1",
+      "license": "OFL-1.1",
+      "use": "Numeric/score typeface, latin subset, weights 400/600, woff2",
+      "source": "npm package @fontsource/red-hat-mono"
+    },
+    {
+      "name": "Red Hat logo (reversed)",
+      "version": "RedHat-UX/red-hat-design-system @ 967989f3297f46d5888ae5e15a993f4d36b97253, docs/assets/logo-redhat--reversed.png",
+      "license": "Red Hat trademark. Used unmodified under Red Hat brand standards; not covered by an open source license.",
+      "use": "Title screen (later: HUD, high scores, attract mode)",
+      "source": "GitHub repository RedHat-UX/red-hat-design-system"
+    },
+    {
+      "name": "Red Hat technology icons",
+      "version": "Red Hat technology icons, Standard variant, 19 icons; see src/assets/brand/SOURCE.json for every file and the SHA-256 of each source SVG",
+      "license": "Red Hat trademarks. Used unmodified (rasterized to PNG) under Red Hat brand standards; not covered by an open source license.",
+      "use": "Tech tips, kit cards and HUD kit systems next to the product they name",
+      "source": "Red Hat brand downloads (technology icons)"
+    }
+  ],
+  "models": [],
+  "music": [],
+  "modelsNote": "No GLB models are embedded in this build; every model is procedural (original code). Any .glb added under src/assets/models must be listed here with title, author, license and source.",
+  "musicNote": "All music and sound effects are synthesized at runtime by original code (src/audio); no recorded audio or third-party tracks are included."
+}

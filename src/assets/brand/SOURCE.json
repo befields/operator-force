@@ -1,0 +1,119 @@
+{
+  "note": "Official Red Hat technology icons (Standard variant, per the brand library README), copied unmodified from Red Hat's brand downloads. Trademarks of Red Hat, Inc. Do not modify.",
+  "icons": [
+    {
+      "file": "ansible-playbooks.png",
+      "source": "Red Hat brand downloads: Technology_icon-Red_Hat-Ansible_Playbooks-Standard-RGB.svg",
+      "sourceSha256": "5309d2d5fd79ee80483201bf94525834a10ccc35c3d2d6909d80006441b9a8b1",
+      "conversion": "SVG rasterized unmodified to 128x128 PNG (headless Chrome canvas) so the bundle carries no XML-namespace URL strings"
+    },
+    {
+      "file": "red-hat-ai.png",
+      "source": "Red Hat brand downloads: Technology_icon-Red_Hat-AI-Standard-RGB.svg",
+      "sourceSha256": "1cce3a3d56f37a5b845b33cd3fe303beee5ffc6a54a80cff8f4b5377c8fd0efb",
+      "conversion": "SVG rasterized unmodified to 128x128 PNG (headless Chrome canvas) so the bundle carries no XML-namespace URL strings"
+    },
+    {
+      "file": "device-edge.png",
+      "source": "Red Hat brand downloads: Technology_icon-Red_Hat-Device_Edge-Standard-RGB.svg",
+      "sourceSha256": "bfc276cfdbd4f38e3e0d02194bd0ab60538359aefdf036b387f6b878d339c6ba",
+      "conversion": "SVG rasterized unmodified to 128x128 PNG (headless Chrome canvas) so the bundle carries no XML-namespace URL strings"
+    },
+    {
+      "file": "edge-manager.png",
+      "source": "Red Hat brand downloads: Technology_icon-Red_Hat-Edge_Manager-Standard-RGB.svg",
+      "sourceSha256": "d6d6c8071aed1ac630cbe158c6cd2e14d6e1cf76dffbcfe5353d0f6891412c14",
+      "conversion": "SVG rasterized unmodified to 128x128 PNG (headless Chrome canvas) so the bundle carries no XML-namespace URL strings"
+    },
+    {
+      "file": "openshift.png",
+      "source": "Red Hat brand downloads: Technology_icon-Red_Hat-OpenShift-Standard-RGB.svg",
+      "sourceSha256": "c233263bd4256c92a87d2a166ad43de5d2f809d0c790fdb0dfc2f7947ad11e31",
+      "conversion": "SVG rasterized unmodified to 128x128 PNG (headless Chrome canvas) so the bundle carries no XML-namespace URL strings"
+    },
+    {
+      "file": "openshift-service-mesh.png",
+      "source": "Red Hat brand downloads: Technology_icon-Red_Hat-OpenShift_Service_Mesh-Standard-RGB.svg",
+      "sourceSha256": "3f9c36f020be0cc29ec2e0e5e2538d5b5a2dd79a7981925f47ab1d9f8c8ddbf8",
+      "conversion": "SVG rasterized unmodified to 128x128 PNG (headless Chrome canvas) so the bundle carries no XML-namespace URL strings"
+    },
+    {
+      "file": "openshift-virtualization.png",
+      "source": "Red Hat brand downloads: Technology_icon-Red_Hat-OpenShift_Virtualization-Standard-RGB.svg",
+      "sourceSha256": "38e64366233a63d0fbe24b2a01c9ad354078515117dcd5fe1f77855a7fd3d18d",
+      "conversion": "SVG rasterized unmodified to 128x128 PNG (headless Chrome canvas) so the bundle carries no XML-namespace URL strings"
+    },
+    {
+      "file": "quarkus.png",
+      "source": "Red Hat brand downloads: Technology_icon-Red_Hat-build_of_Quarkus-Standard-RGB.svg",
+      "sourceSha256": "b93e2d5c0ff0d9079c6b71a2c0d83347764bf01664a6e6d2aec913db4327dfac",
+      "conversion": "SVG rasterized unmodified to 128x128 PNG (headless Chrome canvas) so the bundle carries no XML-namespace URL strings"
+    },
+    {
+      "file": "operator.png",
+      "source": "Red Hat brand downloads: Technology_icon-Red_Hat-operator-Standard-RGB.svg",
+      "sourceSha256": "eff1258a3e5f0241e9fb4c0f92a6b861f61bfddfec91b84b8907c014471d6269",
+      "conversion": "SVG rasterized unmodified to 128x128 PNG (headless Chrome canvas) so the bundle carries no XML-namespace URL strings"
+    },
+    {
+      "file": "rhel.png",
+      "source": "Red Hat brand downloads: Technology_icon-Red_Hat-Enterprise_Linux-Standard-RGB.svg",
+      "sourceSha256": "0309e6741b7836d80916032afbd603097a89d35419633e1ade19e9e932ded1be",
+      "conversion": "SVG rasterized unmodified to 128x128 PNG (headless Chrome canvas) so the bundle carries no XML-namespace URL strings"
+    },
+    {
+      "file": "satellite.png",
+      "source": "Red Hat brand downloads: Technology_icon-Red_Hat-Satellite-Standard-RGB.svg",
+      "sourceSha256": "ea39338eff2f6a6f4bde9cde4f569a2b6b36714736dbedb390ad409d0bd8c804",
+      "conversion": "SVG rasterized unmodified to 128x128 PNG (headless Chrome canvas) so the bundle carries no XML-namespace URL strings"
+    },
+    {
+      "file": "lightspeed.png",
+      "source": "Red Hat brand downloads: Technology_icon-Red_Hat-Lightspeed-Standard-RGB.svg",
+      "sourceSha256": "f8683c249fc031ed57743654bbda2f0410d2a542d9fff1034bcfcb9c7351e9ba",
+      "conversion": "SVG rasterized unmodified to 128x128 PNG (headless Chrome canvas) so the bundle carries no XML-namespace URL strings"
+    },
+    {
+      "file": "acm.png",
+      "source": "Red Hat brand downloads: Technology_icon-Red_Hat-Advanced_Cluster_Management_for_Kubernetes-Standard-RGB.svg",
+      "sourceSha256": "7fa2d224874d1bcccbd88d7fb34ecf42a9ad1cfba4324b5d687d600a9316df35",
+      "conversion": "SVG rasterized unmodified to 128x128 PNG (headless Chrome canvas) so the bundle carries no XML-namespace URL strings"
+    },
+    {
+      "file": "acs.png",
+      "source": "Red Hat brand downloads: Technology_icon-Red_Hat-Advanced_Cluster_Security_for_Kubernetes-Standard-RGB.svg",
+      "sourceSha256": "71e886d3bf2150add1efb5e1763d9c299c456470d4d667afffb521f0ad1da0ba",
+      "conversion": "SVG rasterized unmodified to 128x128 PNG (headless Chrome canvas) so the bundle carries no XML-namespace URL strings"
+    },
+    {
+      "file": "openshift-pipelines.png",
+      "source": "Red Hat brand downloads: Technology_icon-Red_Hat-OpenShift_Pipelines-Standard-RGB.svg",
+      "sourceSha256": "87243c90aae477146e7f35a5a2800577baa62c92e580adf6f0cdf9452c6793d1",
+      "conversion": "SVG rasterized unmodified to 128x128 PNG (headless Chrome canvas) so the bundle carries no XML-namespace URL strings"
+    },
+    {
+      "file": "trusted-artifact-signer.png",
+      "source": "Red Hat brand downloads: Technology_icon-Red_Hat-Trusted_Artifact_Signer-Standard-RGB.svg",
+      "sourceSha256": "b10f2f8d9487e2380113c4c90e02d9cd93c82714df0044905513950033bfa341",
+      "conversion": "SVG rasterized unmodified to 128x128 PNG (headless Chrome canvas) so the bundle carries no XML-namespace URL strings"
+    },
+    {
+      "file": "trusted-profile-analyzer.png",
+      "source": "Red Hat brand downloads: Technology_icon-Red_Hat-Trusted_Profile_Analyzer-Standard-RGB.svg",
+      "sourceSha256": "244ad4a955b69000b39dc0a41f1198549adb52939b098c59f8cb733f1987ed11",
+      "conversion": "SVG rasterized unmodified to 128x128 PNG (headless Chrome canvas) so the bundle carries no XML-namespace URL strings"
+    },
+    {
+      "file": "kafka.png",
+      "source": "Red Hat brand downloads: Technology_icon-Red_Hat-streams_for_Apache_Kafka-Standard-RGB.svg",
+      "sourceSha256": "b6caa7c3e595ab3a228471dcd5a17aa9e69a936fde6b7505d3fe5a83a55d727e",
+      "conversion": "SVG rasterized unmodified to 128x128 PNG (headless Chrome canvas) so the bundle carries no XML-namespace URL strings"
+    },
+    {
+      "file": "image-mode.png",
+      "source": "Red Hat brand downloads: Technology_icon-Red_Hat-Image_mode-Standard-RGB.svg",
+      "sourceSha256": "0b244afa58bc4f155ac702747dcbd311b12c10ab74ada9cf5115dc58d8c4c475",
+      "conversion": "SVG rasterized unmodified to 128x128 PNG (headless Chrome canvas) so the bundle carries no XML-namespace URL strings"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "operator-force",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Operator Force: Open Source Tech Arcade. Single-file offline 3D shooter.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/postbuild.mjs",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test",
+    "fetch-logo": "gh api repos/RedHat-UX/red-hat-design-system/contents/docs/assets/logo-redhat--reversed.png --jq .content | base64 -d > src/assets/logo-redhat-reversed.png",
+    "lint:security": "node scripts/lint-security.mjs",
+    "audit": "npm audit --audit-level=low",
+    "test:unit": "playwright test tests/unit"
+  },
+  "dependencies": {
+    "@fontsource/red-hat-display": "5.3.1",
+    "@fontsource/red-hat-mono": "5.3.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@types/three": "0.187.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-security": "4.2.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.3",
+    "vite-plugin-singlefile": "2.3.4"
+  }
+}
