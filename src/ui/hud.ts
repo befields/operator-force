@@ -1,4 +1,5 @@
 import logoUrl from '../assets/logo-redhat-reversed.png';
+import { OPEN_EDITION } from '../edition';
 import content from '../content/content.json';
 import type { Layout, Orientation } from '../core/scaler';
 import { el } from './dom';
@@ -51,7 +52,7 @@ export class Hud {
       top: el('div', 'hud-area hud-top', undefined, this.root), bottom: el('div', 'hud-area hud-bottom', undefined, this.root) };
 
     const p1 = el('div', 'hud-block hud-p1');
-    const lw = el('div', 'hud-logo-wrap', undefined, p1); const logo = el('img', 'hud-logo', undefined, lw); logo.src = logoUrl; logo.alt = 'Red Hat'; logo.draggable = false;
+    const lw = el('div', 'hud-logo-wrap', undefined, p1); if (OPEN_EDITION) el('div', 'hud-logo-word', 'Open Source Arcade', lw); else { const logo = el('img', 'hud-logo', undefined, lw); logo.src = logoUrl; logo.alt = 'Red Hat'; logo.draggable = false; }
     const l1 = el('div', 'hud-label', undefined, p1); el('span', undefined, '1P ', l1); el('span', 'red', t.p1Name, l1);
     this.s1 = el('div', 'hud-score', fmtScore(0), p1);
 

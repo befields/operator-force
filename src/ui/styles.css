@@ -26,6 +26,9 @@ body { overscroll-behavior: none; touch-action: none; user-select: none; -webkit
 /* Logo: height-only sizing keeps aspect ratio; padding provides clear space. Never stretched. */
 .logo-wrap { padding: clamp(6px, 1.2vmin, 18px); pointer-events: auto; }
 .logo { display: block; height: clamp(28px, 6vmin, 96px); width: auto; max-width: none; object-fit: contain; }
+/* general edition: the arcade's name in type instead of the logo */
+.logo-word { font: 900 clamp(14px, 2.6vmin, 40px)/1 'Red Hat Display', system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #fff; white-space: nowrap; }
+.hud-logo-word { font: 900 max(11px, calc(var(--u) * 18px))/1.2 'Red Hat Display', system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #fff; white-space: nowrap; }
 
 .chip { font: 700 clamp(12px, 1.2vmin, 18px)/1 var(--font-display); letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-dim); padding: 0.75em 1.1em; background: var(--glass); border-top: 2px solid var(--rh-red); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%); backdrop-filter: blur(6px); }
 

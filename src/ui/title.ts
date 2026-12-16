@@ -1,6 +1,7 @@
 import content from '../content/content.json';
 import logoUrl from '../assets/logo-redhat-reversed.png';
 import { el } from './dom';
+import { OPEN_EDITION } from '../edition';
 
 export function isTouchDevice(): boolean {
   return window.matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
@@ -14,11 +15,15 @@ export function mountTitle(root: HTMLElement): HTMLElement {
 
   const top = el('div', 'title-top', undefined, wrap);
   const logoWrap = el('div', 'logo-wrap', undefined, top);
-  const logo = el('img', 'logo', undefined, logoWrap);
-  logo.src = logoUrl;
-  logo.alt = 'Red Hat';
-  logo.draggable = false;
-  logo.decoding = 'sync';
+  if (OPEN_EDITION) {
+    el('div', 'logo-word', 'Open Source Arcade', logoWrap); // general edition: the arcade's name, no logo
+  } else {
+    const logo = el('img', 'logo', undefined, logoWrap);
+    logo.src = logoUrl;
+    logo.alt = 'Red Hat';
+    logo.draggable = false;
+    logo.decoding = 'sync';
+  }
   el('div', 'chip', t.buildLabel, top);
 
   const center = el('div', 'title-center', undefined, wrap);

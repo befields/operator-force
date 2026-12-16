@@ -7,6 +7,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build && node scripts/postbuild.mjs",
+    "build:open": "tsc --noEmit && vite build --mode open && node scripts/postbuild.mjs --open",
+    "build:both": "npm run build && npm run build:open",
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test",
     "fetch-logo": "gh api repos/RedHat-UX/red-hat-design-system/contents/docs/assets/logo-redhat--reversed.png --jq .content | base64 -d > src/assets/logo-redhat-reversed.png",

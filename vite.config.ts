@@ -34,7 +34,7 @@ export default defineConfig({
   build: {
     target: 'es2022',
     outDir: 'dist',
-    emptyOutDir: true,
+    emptyOutDir: false, // dist/ holds both editions; each build writes only dist/index.html
     assetsInlineLimit: 100_000_000,
     cssCodeSplit: false,
     modulePreload: { polyfill: false },

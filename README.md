@@ -45,6 +45,7 @@ Bosses are assembled from several parts and cannot be replaced by a single GLB.
 - Requirements: Node 22 or newer, and a local Chrome for tests.
 - `npm install`, then `npm run dev` for a live dev server.
 - `npm run build` runs the type check, builds the single file and audits it: it fails on any external reference or URL-scheme string, and prints the file size.
+- Two editions come from the same code. `npm run build` writes the Red Hat edition, `dist/operator-force.html`. `npm run build:open` writes the general edition, `dist/operator-force-open.html`: the arcade's name in type instead of the Red Hat logo, and no product icons. Product names in the copy and the fedora art stay. `npm run build:both` builds both; `src/edition.ts` holds the switch, and the build fails if a logo file ends up in the general edition.
 - Toolchain (pinned in package.json): Vite 8, vite-plugin-singlefile, Three.js 0.187, TypeScript 7, Playwright 1.66.
 
 ## Tests and checks
@@ -55,4 +56,4 @@ Bosses are assembled from several parts and cannot be replaced by a single GLB.
 - See `SECURITY_REVIEW.md` for the OWASP-based review and `docs/AUDIO.md` for the audio design.
 
 ## Credits and licences
-See `LICENSES.json`. The Red Hat logo and product icons are official Red Hat brand assets used unmodified. Fonts are Red Hat Display and Red Hat Mono (SIL Open Font License). All music and sound effects are synthesized in code.
+See `LICENSES.json`. The Red Hat logo and product icons are official Red Hat brand assets used unmodified; the general edition leaves them all out. Fonts are Red Hat Display and Red Hat Mono (SIL Open Font License). All music and sound effects are synthesized in code.

@@ -17,12 +17,14 @@ import tas from '../assets/brand/trusted-artifact-signer.png';
 import tpa from '../assets/brand/trusted-profile-analyzer.png';
 import kafka from '../assets/brand/kafka.png';
 import imageMode from '../assets/brand/image-mode.png';
+import { OPEN_EDITION } from '../edition';
 
 /**
  * Official Red Hat technology icons (unmodified, see src/assets/brand/SOURCE.json).
  * content.json refers to them by key; unknown keys resolve to undefined (no icon).
+ * The general edition has none, so every key resolves to undefined.
  */
-const ICONS: Record<string, string> = {
+const ICONS: Record<string, string> = OPEN_EDITION ? {} : {
   'red-hat-ai': ai, 'ansible-playbooks': playbooks, 'device-edge': deviceEdge, 'edge-manager': edgeManager,
   openshift, 'openshift-service-mesh': mesh, 'openshift-virtualization': virt, quarkus, operator,
   'rhel': rhel, 'satellite': satellite, 'lightspeed': lightspeed, 'acm': acm, 'acs': acs, 'openshift-pipelines': pipelines, 'trusted-artifact-signer': tas, 'trusted-profile-analyzer': tpa, 'kafka': kafka, 'image-mode': imageMode,
