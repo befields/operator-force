@@ -8,6 +8,9 @@ test('pause: Esc/P toggle, auto-pause on focus loss, click to resume', async ({ 
   // wait for the game itself rather than a fixed time: on a slower machine the title is not up after 1.5 s
   await page.waitForFunction(() => (window as any).__of?.ready === true, null, { timeout: 60_000 });
   await page.waitForTimeout(1500);
+  // On a slow software-rendered runner a frame can take longer than any fixed wait, so each step
+  // waits (up to 15 s) for the pause state to change, then checks it exactly as before.
+  const paused = () => st().then((s) => s.paused);
   const st = () => page.evaluate(() => { const o = (window as any).__of; const s = o.state(); return { x: s.p1?.x, t: s.t, paused: !(document.querySelector('.hud-paused') as HTMLElement).hidden, why: !(document.querySelector('.hud-paused-why') as HTMLElement).hidden }; });
   await page.keyboard.press('Space'); await page.waitForTimeout(1500);
   for (let i = 0; i < 3; i++) { await page.keyboard.press('Space'); await page.waitForTimeout(800); }
@@ -15,15 +18,15 @@ test('pause: Esc/P toggle, auto-pause on focus loss, click to resume', async ({ 
   await expect.poll(() => page.evaluate(() => { try { (window as any).__of.state(); return true; } catch { return false; } }), { timeout: 30_000 }).toBe(true);
   // simulate losing focus (as when the embedding page takes it)
   await page.evaluate(() => window.dispatchEvent(new Event('blur')));
-  await page.waitForTimeout(500);
+  await expect.poll(paused, { timeout: 15_000 }).toBe(true);
   const a = await st(); console.log('blurred', JSON.stringify(a)); expect(a.paused).toBe(true); expect(a.why).toBe(true);
   await page.screenshot({ path: 'test-output/paused.jpg', type: 'jpeg', quality: 70 });
   await page.locator('.hud-paused').click();
-  await page.waitForTimeout(500);
+  await expect.poll(paused, { timeout: 15_000 }).toBe(false);
   const b = await st(); console.log('clicked', JSON.stringify(b)); expect(b.paused).toBe(false);
-  await page.keyboard.press('Escape'); await page.waitForTimeout(800);
+  await page.keyboard.press('Escape'); await expect.poll(paused, { timeout: 15_000 }).toBe(true);
   const c = await st(); expect(c.paused).toBe(true); expect(c.why).toBe(false);
-  await page.keyboard.press('KeyP'); await page.waitForTimeout(800);
+  await page.keyboard.press('KeyP'); await expect.poll(paused, { timeout: 15_000 }).toBe(false);
   const d = await st(); expect(d.paused).toBe(false);
   await page.keyboard.down('ArrowRight'); await page.waitForTimeout(1000); await page.keyboard.up('ArrowRight');
   const e = await st(); console.log('moved', JSON.stringify(d), JSON.stringify(e)); expect(e.x).not.toBe(d.x);
