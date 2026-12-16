@@ -17,7 +17,7 @@
 
 ## What it is
 
-*Operator Force (Open Source Tech Arcade)*, version 1.0.0, is a 3D arcade shooter that teaches Red Hat products, shipped as **one offline HTML file**: `dist/operator-force.html`. Fly Hatbot (and Silver, if a friend joins) through six stages to take back hybrid infrastructure from The Sprawl. Every power-up is a Red Hat product doing its real job, and a one-question Debrief between stages checks what you picked up (a right answer is worth 5,000 points). A Booth Run takes about 3 minutes; the Full Run takes longer.
+*Operator Force (Open Source Tech Arcade)*, version 1.0.0, is a 3D arcade shooter that teaches Red Hat products, shipped as **one offline HTML file**: `dist/operator-force.html`. Fly Hatbot (and Silver, if a friend joins) through six stages to take back hybrid infrastructure from The Sprawl. Power-ups stand for Red Hat products and features doing their real jobs, and a one-question Debrief between stages checks what you picked up (a right answer is worth 5,000 points). A Booth Run takes about 3 minutes; the Full Run takes longer.
 
 The file makes no network requests. It carries all code, fonts, images, models and synthesized audio inside it, and a strict Content Security Policy blocks everything else.
 
@@ -32,7 +32,7 @@ What OpenShift, Edge Manager, Ansible, Advanced Cluster Security and Red Hat AI 
 | 3 · Cloud Storm | Clusters scattered across clouds, with no single point of control. | Red Hat OpenShift, managed together with Red Hat Advanced Cluster Management |
 | 4 · Inside the Sprawl | Legacy VM sprawl: old virtual machines tangled across separate tools and teams. | Red Hat OpenShift Virtualization: run VMs and containers on one platform |
 | 5 · Supply Chain Gauntlet | Tampered dependencies slip into builds and look just like the real thing. | Trusted software supply chain: sign, verify and track what you ship |
-| 6 · The Core | Shadow AI: models running with no oversight or lifecycle. | Red Hat AI: Red Hat OpenShift AI and Red Hat Enterprise Linux AI |
+| 6 · The Core | Shadow AI: models running with no oversight or lifecycle. | Red Hat AI: Red Hat OpenShift AI and Red Hat AI Inference |
 
 Pick-ups carry the same ideas: **P** items enroll helpers (Red Hat Edge Manager), **B** fires a Playbook Strike (Red Hat Ansible Automation Platform), crystals summon an Operator Pod, and the charged AI Beam is Red Hat AI. Tech tips explain each one as you collect it.
 
@@ -142,7 +142,7 @@ npm run audit          # npm dependency audit
 
 ### Editing text and questions
 
-All player-facing copy (titles, stage names, product cards, Debrief questions, HUD labels, admin labels) is in `src/content/content.json`. Edit it, then run `npm run build`. The build fails if the file contains a URL-scheme string. Keep product names accurate; note that Insights now appears as "Red Hat Lightspeed (formerly Insights)".
+All player-facing copy (titles, stage names, product cards, Debrief questions, HUD labels, admin labels) is in `src/content/content.json`. Edit it, then run `npm run build`. The build fails if the file contains a URL-scheme string. Keep product names accurate; note that Insights now appears as "Red Hat Lightspeed (formerly Insights)". Product facts were last checked against docs.redhat.com and redhat.com on 2026-12-16; [`docs/facts.md`](docs/facts.md) lists each claim with its source. That was a documentation check, not a Red Hat SA review, so an SA review is still welcome before booth use. When you change a product claim, update `docs/facts.md` too.
 
 ### Adding a GLB model (optional)
 
@@ -174,7 +174,7 @@ src/
   assets/          fonts, official Red Hat logo and product icons, optional models
 scripts/           post-build audit, security lint, GLB flag
 tests/             Playwright end-to-end specs and unit specs
-docs/              audio design, screenshots
+docs/              audio design, product fact sources, screenshots
 ```
 
 ## 🤝 Contribute

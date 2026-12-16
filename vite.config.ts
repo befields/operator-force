@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from 'vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 import { hasGlb } from './scripts/glb-flag.mjs';
+import pkg from './package.json' with { type: 'json' };
 
 // Optional embedded GLB models: the loader is only bundled when at least one exists.
 const HAS_GLB = hasGlb;
@@ -28,7 +29,7 @@ function noXhtmlNamespace(): Plugin {
 // Single offline HTML file: every asset (JS, CSS, fonts, logo) is inlined.
 export default defineConfig({
   base: './',
-  define: { __OF_HAS_GLB__: JSON.stringify(HAS_GLB) },
+  define: { __OF_HAS_GLB__: JSON.stringify(HAS_GLB), __OF_VERSION__: JSON.stringify(pkg.version) },
   assetsInclude: ['**/*.glb'],
   plugins: [noXhtmlNamespace(), viteSingleFile({ removeViteModuleLoader: true })],
   build: {
