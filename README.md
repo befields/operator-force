@@ -10,6 +10,10 @@
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-blue)](LICENSE)
 [![One HTML file](https://img.shields.io/badge/one-HTML%20file-f5921b)](#run-it-build-it-test-it)
 [![Works offline](https://img.shields.io/badge/works-offline-2e7d32)](#run-it-build-it-test-it)
+[![CI](https://github.com/befields/operator-force/actions/workflows/ci.yml/badge.svg)](https://github.com/befields/operator-force/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/befields/operator-force/actions/workflows/codeql.yml/badge.svg)](https://github.com/befields/operator-force/actions/workflows/codeql.yml)
+[![Security](https://github.com/befields/operator-force/actions/workflows/security.yml/badge.svg)](https://github.com/befields/operator-force/actions/workflows/security.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/befields/operator-force/badge)](https://scorecard.dev/viewer/?uri=github.com/befields/operator-force)
 
 ### [▶ Play now](https://befields.github.io/arcade-remix/#play=operator-force)
 
@@ -138,6 +142,7 @@ npm run audit          # npm dependency audit
 - `npm run test:e2e`: the full Playwright suite against the built file, including every stage, both run modes end to end, HUD layout at 7 screen sizes, zero network requests, bullet readability (contrast) per stage and accessibility options. Set `CHROME_PATH` to use a different Chrome. Build first.
 - `npm run lint:security`: ESLint with security rules plus bans on eval, string timers, `innerHTML`-style sinks and network APIs.
 - `npm run audit`: npm dependency audit.
+- CI runs everything above on every pull request and every push to main: both builds (and a check that the committed `dist/` files match), the unit tests, the full Playwright suite in headless Chrome (split into parallel jobs, plus the embedded GLB check with the test model), the security lint and the audit. CodeQL, a gitleaks secret scan, an OWASP ZAP scan of the built game and a dependency review run alongside.
 - See `SECURITY_REVIEW.md` for the OWASP-based review and `docs/AUDIO.md` for the audio design.
 
 ### Editing text and questions

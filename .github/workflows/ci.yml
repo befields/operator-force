@@ -1,0 +1,131 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build both editions
+        run: npm run build:both
+      - name: Check the committed files match the build
+        run: |
+          git diff --exit-code -- dist/ || { echo "::error::dist/ is out of date. Run npm run build:both and commit the result."; exit 1; }
+
+  unit:
+    name: Unit tests and security lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Type check
+        run: npm run typecheck
+      - name: Unit tests
+        run: npm run test:unit
+      - name: Security lint (ESLint security rules)
+        run: npm run lint:security
+      - name: Dependency audit (low and above)
+        run: npm run audit
+
+  e2e:
+    name: Browser tests (${{ matrix.group }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: title, layout and pause
+            specs: tests/phase0.spec.ts tests/phase1.spec.ts tests/pause.spec.ts
+          - group: stage 1 and boss
+            specs: tests/phase2.spec.ts
+          - group: pod kit and booth run
+            specs: tests/phase3.spec.ts
+          - group: names, admin and attract
+            specs: tests/phase4.spec.ts
+          - group: audio
+            specs: tests/phase5.spec.ts
+          - group: stages s1 and s2
+            specs: tests/phase6.spec.ts
+            stages: s1,s2
+          - group: stages s3 and s4
+            specs: tests/phase6.spec.ts
+            stages: s3,s4
+          - group: stages s5 and s6
+            specs: tests/phase6.spec.ts
+            stages: s5,s6
+          - group: HUD, readability and accessibility
+            specs: tests/phase7.spec.ts
+          - group: full run
+            specs: tests/fullrun.spec.ts
+          - group: embedded GLB model
+            specs: tests/glb.spec.ts
+            glb: "1"
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Add the test GLB model
+        if: matrix.glb == '1'
+        run: cp tests/fixtures/fixture-cube.glb src/assets/models/gunship.glb
+      - name: Build both editions
+        run: npm run build:both
+      - name: Run the Playwright specs in headless Chrome
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+          STAGES: ${{ matrix.stages }}
+          GLB_TEST: ${{ matrix.glb }}
+          SPECS: ${{ matrix.specs }}
+        run: |
+          if [ -z "$STAGES" ]; then unset STAGES; fi
+          npx playwright test $SPECS
+      - name: Keep screenshots and test output
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-output-${{ strategy.job-index }}
+          path: test-output/
+          retention-days: 7
