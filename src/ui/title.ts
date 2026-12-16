@@ -3,6 +3,9 @@ import logoUrl from '../assets/logo-redhat-reversed.png';
 import { el } from './dom';
 import { OPEN_EDITION } from '../edition';
 
+/** Game version from package.json, set by vite.config.ts at build time. */
+declare const __OF_VERSION__: string;
+
 export function isTouchDevice(): boolean {
   return window.matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
 }
@@ -40,7 +43,7 @@ export function mountTitle(root: HTMLElement): HTMLElement {
   const footer = el('div', 'footer', undefined, bottom);
   el('span', undefined, t.footer, footer);
   el('span', 'hi', 'HI 000000', footer);
-  el('span', undefined, 'v' + content.meta.contentVersion, footer);
+  el('span', undefined, 'v' + __OF_VERSION__, footer);
 
   root.appendChild(wrap);
   return wrap;

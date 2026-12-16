@@ -1,9 +1,9 @@
 {
   "meta": {
-    "contentVersion": "0.6.0",
+    "contentVersion": "1.0.0",
     "reviewedBy": "",
     "reviewedOn": "",
-    "notes": "All player-facing copy lives here. Product claims must be reviewed by a Red Hat SA before booth use.",
+    "notes": "All player-facing copy lives here. Product facts were checked against docs.redhat.com and redhat.com on 2026-12-16; sources are in docs/facts.md. This was not a Red Hat SA review: an SA review is still welcome before booth use.",
     "reviewNote": "Set reviewedBy (name) and reviewedOn (YYYY-MM-DD) after a Red Hat SA checks every product claim in this file."
   },
   "title": {
@@ -166,7 +166,7 @@
       "label": "STAGE 6 | THE CORE",
       "intro": {
         "problem": "Shadow AI: models running with no oversight or lifecycle.",
-        "tool": "Red Hat AI: Red Hat OpenShift AI and Red Hat Enterprise Linux AI."
+        "tool": "Red Hat AI: Red Hat OpenShift AI and Red Hat AI Inference."
       },
       "midboss": {
         "name": "SHADOW MODEL",
@@ -467,7 +467,7 @@
     },
     "wingman.B": {
       "title": "PLAYBOOK STRIKE | ANSIBLE",
-      "body": "Red Hat Ansible Automation Platform runs the same playbook everywhere at once, so fixes go out fast.",
+      "body": "Red Hat Ansible Automation Platform runs the same playbook across many systems at once, so fixes go out fast.",
       "icon": "ansible-playbooks"
     },
     "wingman.gold": {
@@ -553,7 +553,7 @@
     },
     "meter.laser": {
       "title": "LASER | KERNEL LIVE PATCHING",
-      "body": "kpatch applies critical fixes to a running RHEL kernel, no reboot. Piercing beam. Replaces RIPPLE.",
+      "body": "kpatch applies many critical fixes to a running RHEL kernel, no reboot. Piercing beam. Replaces RIPPLE.",
       "icon": "rhel"
     },
     "meter.replica": {
@@ -563,7 +563,7 @@
     },
     "meter.shield": {
       "title": "SHIELD | ADVANCED CLUSTER SECURITY",
-      "body": "Red Hat Advanced Cluster Security protects running workloads. Absorbs about 8 hits.",
+      "body": "Red Hat Advanced Cluster Security for Kubernetes protects running workloads. Absorbs about 8 hits.",
       "icon": "acs"
     },
     "uptime.pow": {
@@ -582,7 +582,7 @@
     },
     "uptime.auto": {
       "title": "AUTO | STREAMS FOR APACHE KAFKA",
-      "body": "Red Hat streams for Apache Kafka moves events in real time. Rapid heavy rounds.",
+      "body": "Streams for Apache Kafka moves events in real time. Rapid heavy rounds.",
       "icon": "kafka"
     },
     "uptime.shell": {
@@ -716,7 +716,7 @@
           "OpenShift Pipelines"
         ],
         "answer": 0,
-        "why": "RHEL kernel live patching (kpatch) applies critical kernel fixes with no reboot.",
+        "why": "RHEL kernel live patching (kpatch) applies many critical kernel fixes with no reboot.",
         "icon": "rhel"
       },
       {
@@ -754,7 +754,7 @@
           "Red Hat Device Edge"
         ],
         "answer": 0,
-        "why": "Advanced Cluster Management gives one control point for clusters across clouds: policy, apps and lifecycle.",
+        "why": "Red Hat Advanced Cluster Management for Kubernetes gives one control point for clusters across clouds: policy, apps and lifecycle.",
         "icon": "acm"
       },
       {
@@ -766,11 +766,11 @@
           "A spreadsheet tool"
         ],
         "answer": 0,
-        "why": "OpenShift runs the same way on-premises and in public clouds, so apps move without rework.",
+        "why": "OpenShift runs the same way on-premises and in public clouds, so apps move with less rework.",
         "icon": "openshift"
       },
       {
-        "q": "The Shotgun erased bullets. Which Linux security feature was it named for?",
+        "q": "The Shotgun erased bullets. Which Linux security feature did it stand for?",
         "choices": [
           "SELinux",
           "kpatch",
@@ -786,7 +786,7 @@
       {
         "q": "What does a valid signature on a software artifact tell you?",
         "choices": [
-          "Who built it, and that it was not changed",
+          "Who signed it, and that it was not changed",
           "That it has no bugs",
           "That it runs faster",
           "That it is free"
@@ -846,15 +846,15 @@
         "icon": "red-hat-ai"
       },
       {
-        "q": "What is Red Hat Enterprise Linux AI for?",
+        "q": "What is Red Hat AI Inference for?",
         "choices": [
-          "Developing and running foundation models on a server",
+          "Serving models fast and at scale",
           "Managing printers",
           "Signing container images",
           "Replacing a database"
         ],
         "answer": 0,
-        "why": "RHEL AI is a foundation model platform for developing, testing and running models on a server.",
+        "why": "Red Hat AI Inference is an inference stack built on vLLM and llm-d that serves models fast and consistently at scale.",
         "icon": "red-hat-ai"
       }
     ]
@@ -945,7 +945,7 @@
       ],
       [
         "Learn",
-        "Every power-up is a Red Hat product doing its real job. Read the tech tips."
+        "Power-ups stand for Red Hat products and features doing their real jobs. Read the tech tips."
       ]
     ],
     "footer": "Press fire to start"
