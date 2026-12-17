@@ -1,10 +1,10 @@
 {
   "meta": {
-    "contentVersion": "1.0.0",
+    "contentVersion": "1.1.0",
     "reviewedBy": "",
     "reviewedOn": "",
     "notes": "All player-facing copy lives here. Product facts were checked against docs.redhat.com and redhat.com on 2026-12-16; sources are in docs/facts.md. This was not a Red Hat SA review: an SA review is still welcome before booth use.",
-    "reviewNote": "Set reviewedBy (name) and reviewedOn (YYYY-MM-DD) after a Red Hat SA checks every product claim in this file."
+    "reviewNote": "Set reviewedBy (name) and reviewedOn (YYYY-MM-DD) only after a Red Hat SA actually checks every product claim in this file. Until then both stay empty: the facts were checked against the documentation only (docs/facts.md)."
   },
   "title": {
     "gameName": "OPERATOR FORCE",
@@ -12,8 +12,14 @@
     "tagline": "Take back hybrid infrastructure from The Sprawl.",
     "pressStart": "PRESS FIRE TO START",
     "pressStartTouch": "TAP TO START",
-    "buildLabel": "v1.0",
-    "footer": "1P / 2P CO-OP"
+    "footer": "1P / 2P CO-OP",
+    "learnTitle": "WHAT YOU'LL LEARN",
+    "learn": [
+      "Which Red Hat product fits a real problem: edge fleets, unpatched servers, scattered clusters, old VMs, unsigned images, unmanaged AI.",
+      "Why the near misses fall short, so you can tell similar products apart."
+    ],
+    "howTitle": "HOW TO PLAY",
+    "how": "Fly and shoot. When a threat arrives, play stops: pick the tool that fixes it. The right tool clears the wave."
   },
   "hud": {
     "p1Name": "HATBOT",
@@ -26,7 +32,12 @@
     "rotateHint": "Rotate your device for the best view",
     "boss": "BOSS",
     "warning": "WARNING",
-    "techTip": "TECH TIP"
+    "techTip": "TECH TIP",
+    "quit": "Q: end the run and see your report",
+    "quitTouch": "END RUN",
+    "howTitle": "HOW TO PLAY",
+    "tipHold": "Play is paused for a tip. {A} to go on.",
+    "goal": "Goal: survive each stage and beat its boss. When a threat arrives, pick the tool that fixes it: only the right one clears the wave."
   },
   "stages": {
     "test": {
@@ -60,6 +71,11 @@
       "icons": [
         "device-edge",
         "edge-manager"
+      ],
+      "objectives": [
+        "Which tool enrolls a fleet of small devices and keeps them updated",
+        "What a lightweight edge OS is for",
+        "How one automated fix reaches many systems the same way"
       ]
     },
     "s4": {
@@ -84,7 +100,12 @@
       "midboss": {
         "name": "SNAPSHOT HOARDER",
         "hint": "Shoot the snapshot pods it keeps spawning, then its core."
-      }
+      },
+      "objectives": [
+        "How old VMs and containers can run on one platform",
+        "What a Kubernetes Operator does for an app, and its capability levels",
+        "What a service mesh does for traffic between services"
+      ]
     },
     "s2": {
       "no": "STAGE 2",
@@ -109,6 +130,11 @@
         "rhel",
         "satellite",
         "lightspeed"
+      ],
+      "objectives": [
+        "How to patch many RHEL servers from one place",
+        "When a kernel fix can go in without a reboot",
+        "How to find which servers a new CVE affects"
       ]
     },
     "s3": {
@@ -132,6 +158,11 @@
       "icons": [
         "openshift",
         "acm"
+      ],
+      "objectives": [
+        "How to manage many clusters across clouds from one control point",
+        "What stops a hijacked process from reaching files it shouldn't",
+        "Why one app platform across clouds saves rework"
       ]
     },
     "s5": {
@@ -158,6 +189,11 @@
         "trusted-artifact-signer",
         "openshift-pipelines",
         "trusted-profile-analyzer"
+      ],
+      "objectives": [
+        "What a signature proves, and what it doesn't",
+        "Where builds should run instead of laptops",
+        "What guards containers while they run"
       ]
     },
     "s6": {
@@ -181,6 +217,10 @@
       "warning": "WARNING: UNMANAGED MODEL CORE",
       "icons": [
         "red-hat-ai"
+      ],
+      "objectives": [
+        "What shadow AI is and what brings it under control",
+        "Which tool builds, serves and monitors models, and which one serves them at scale"
       ]
     }
   },
@@ -467,7 +507,7 @@
     },
     "wingman.B": {
       "title": "PLAYBOOK STRIKE | ANSIBLE",
-      "body": "Red Hat Ansible Automation Platform runs the same playbook across many systems at once, so fixes go out fast.",
+      "body": "Red Hat Ansible Automation Platform runs the same playbook across many systems, so fixes go out fast.",
       "icon": "ansible-playbooks"
     },
     "wingman.gold": {
@@ -476,17 +516,17 @@
     },
     "pod.1": {
       "title": "OPERATOR POD | BASIC INSTALL",
-      "body": "An OpenShift Operator runs software for you. Pod levels use names from the Operator Capability Model (the real model has 5 levels; we use 3).",
+      "body": "Kubernetes Operators, managed on OpenShift, run software for you. The pod's levels borrow names from the Operator Capability Model (5 levels; the game uses 3).",
       "icon": "operator"
     },
     "pod.2": {
       "title": "OPERATOR POD | FULL LIFECYCLE",
-      "body": "Level 2: the pod now fires your crystal's laser when attached, like an Operator handling the full app lifecycle.",
+      "body": "Full Lifecycle is level 3 of the real model: backup and failure recovery. Here, the attached pod fires your crystal's laser.",
       "icon": "operator"
     },
     "pod.3": {
       "title": "OPERATOR POD | AUTO PILOT",
-      "body": "Level 3 pod. Like an OpenShift Operator on Auto Pilot, it works on its own. Lasers are at full power.",
+      "body": "Auto Pilot is level 5 of the real model: the Operator scales and tunes itself. Here, the pod works on its own and lasers hit full power.",
       "icon": "operator"
     },
     "pod.red": {
@@ -553,7 +593,7 @@
     },
     "meter.laser": {
       "title": "LASER | KERNEL LIVE PATCHING",
-      "body": "kpatch applies many critical fixes to a running RHEL kernel, no reboot. Piercing beam. Replaces RIPPLE.",
+      "body": "kpatch applies selected critical fixes to a running RHEL kernel, no reboot. Piercing beam. Replaces RIPPLE.",
       "icon": "rhel"
     },
     "meter.replica": {
@@ -632,188 +672,188 @@
   "debrief": {
     "s1": [
       {
-        "q": "Which product enrolls and manages fleets of edge devices?",
+        "q": "Two thousand shop-floor devices need enrolling, updating and watching. Which product does that?",
         "choices": [
           "Red Hat Edge Manager",
-          "Red Hat Satellite",
+          "Red Hat Advanced Cluster Management",
           "Red Hat Lightspeed",
-          "Red Hat Quay"
+          "Red Hat Satellite"
         ],
         "answer": 0,
-        "why": "Red Hat Edge Manager manages edge devices at scale: enrollment, updates and monitoring.",
+        "why": "Red Hat Edge Manager manages edge devices at scale: enrollment, updates and monitoring. Advanced Cluster Management manages clusters, Lightspeed finds risks, and Satellite manages RHEL servers.",
         "icon": "edge-manager"
       },
       {
-        "q": "What is Red Hat Device Edge built for?",
+        "q": "A small box with little memory is bolted to a pole by a road. What should it run?",
         "choices": [
-          "Small, resource-constrained devices at the edge",
-          "Mainframe batch jobs",
-          "Desktop gaming",
-          "Email hosting"
+          "Red Hat Device Edge",
+          "Red Hat OpenShift Virtualization",
+          "Red Hat Satellite",
+          "Red Hat OpenShift AI"
         ],
         "answer": 0,
-        "why": "Red Hat Device Edge is a lightweight platform for small devices in the field.",
+        "why": "Red Hat Device Edge is a lightweight platform for small, resource-constrained devices in the field.",
         "icon": "device-edge"
       },
       {
-        "q": "Which product ran your Playbook Strike?",
+        "q": "A fix must go out to 300 servers, the same steps on each one. What do you write?",
         "choices": [
-          "Red Hat Ansible Automation Platform",
-          "Red Hat OpenShift AI",
-          "Red Hat Developer Hub",
-          "Red Hat Service Interconnect"
+          "An Ansible playbook",
+          "A Trusted Artifact Signer signature",
+          "A Quay image scan",
+          "An OpenShift Virtualization VM"
         ],
         "answer": 0,
-        "why": "Ansible Automation Platform automates the same fix across many systems at once.",
+        "why": "Ansible Automation Platform runs the same playbook across many systems, so a fix goes out the same way everywhere.",
         "icon": "ansible-playbooks"
-      }
-    ],
-    "s4": [
-      {
-        "q": "Which product runs virtual machines and containers side by side on one platform?",
-        "choices": [
-          "Red Hat OpenShift Virtualization",
-          "Red Hat Device Edge",
-          "Red Hat Quay",
-          "Red Hat Developer Hub"
-        ],
-        "answer": 0,
-        "why": "OpenShift Virtualization runs VMs next to containers, managed with the same OpenShift tools.",
-        "icon": "openshift-virtualization"
-      },
-      {
-        "q": "What does an OpenShift Operator do?",
-        "choices": [
-          "Packages and runs an application for you, including upgrades",
-          "Encrypts your laptop",
-          "Designs your network cables",
-          "Sends marketing email"
-        ],
-        "answer": 0,
-        "why": "Operators encode operational knowledge so software installs, upgrades and heals itself on OpenShift.",
-        "icon": "operator"
-      },
-      {
-        "q": "In a service mesh, what is a sidecar?",
-        "choices": [
-          "A proxy that runs next to your workload and handles its traffic",
-          "A second monitor",
-          "A backup database",
-          "A billing report"
-        ],
-        "answer": 0,
-        "why": "Sidecar proxies manage traffic, security and telemetry for the service they sit beside.",
-        "icon": "openshift-service-mesh"
       }
     ],
     "s2": [
       {
-        "q": "Which feature applies critical fixes to a running RHEL kernel without a reboot?",
+        "q": "A critical kernel fix must go in today, with no reboot. What does that?",
         "choices": [
           "Kernel live patching (kpatch)",
-          "Red Hat Satellite",
-          "Red Hat Quay",
-          "OpenShift Pipelines"
+          "Image mode for RHEL",
+          "A normal kernel package update",
+          "Red Hat Satellite on its own"
         ],
         "answer": 0,
-        "why": "RHEL kernel live patching (kpatch) applies many critical kernel fixes with no reboot.",
+        "why": "Live patching applies selected critical and important fixes to the running kernel. A normal kernel update and a new image both take effect after a reboot, and Satellite delivers updates but doesn't patch a running kernel by itself.",
         "icon": "rhel"
       },
       {
-        "q": "Which product manages content and patching for many RHEL systems from one place?",
+        "q": "Your data-center RHEL servers need patches and the right content, managed from one place. Which product?",
         "choices": [
           "Red Hat Satellite",
-          "Red Hat Device Edge",
-          "Red Hat OpenShift AI",
-          "Red Hat Quay"
+          "Red Hat Edge Manager",
+          "Red Hat Advanced Cluster Management",
+          "Red Hat Trusted Artifact Signer"
         ],
         "answer": 0,
-        "why": "Red Hat Satellite manages content, patching and provisioning for RHEL fleets.",
+        "why": "Red Hat Satellite manages content, patching and provisioning for RHEL systems from one place. Edge Manager manages devices, and Advanced Cluster Management manages clusters.",
         "icon": "satellite"
       },
       {
-        "q": "What does Red Hat Lightspeed (formerly Insights) do for RHEL systems?",
+        "q": "A new CVE is out. You need to know which RHEL systems are exposed and how to fix them. Which product tells you?",
         "choices": [
-          "Finds risks and recommends fixes",
-          "Signs container images",
-          "Runs virtual machines",
-          "Builds Java apps"
+          "Red Hat Lightspeed (formerly Insights)",
+          "Red Hat Ansible Automation Platform",
+          "Red Hat Quay",
+          "Kernel live patching (kpatch)"
         ],
         "answer": 0,
-        "why": "Red Hat Lightspeed analyzes your systems and flags risks with recommended fixes.",
+        "why": "Red Hat Lightspeed analyzes your systems and flags risks with recommended fixes. Ansible runs the fix, and Quay scans images, not running servers.",
         "icon": "lightspeed"
       }
     ],
     "s3": [
       {
-        "q": "Which product manages many Kubernetes clusters across clouds from one place?",
+        "q": "Your apps run on Kubernetes clusters in three clouds, and policy must be the same on all of them. Which product?",
         "choices": [
           "Red Hat Advanced Cluster Management",
           "Red Hat Satellite",
-          "Red Hat Quay",
-          "Red Hat Device Edge"
+          "Red Hat Edge Manager",
+          "Red Hat OpenShift Service Mesh"
         ],
         "answer": 0,
-        "why": "Red Hat Advanced Cluster Management for Kubernetes gives one control point for clusters across clouds: policy, apps and lifecycle.",
+        "why": "Advanced Cluster Management gives one control point for clusters across clouds. Satellite manages RHEL hosts, Edge Manager manages devices, and a service mesh manages traffic.",
         "icon": "acm"
       },
       {
-        "q": "What does Red Hat OpenShift give teams across hybrid cloud?",
+        "q": "An app runs on-premises and must move to a public cloud with little rework. What helps most?",
         "choices": [
-          "One consistent application platform",
-          "A single physical server",
-          "A desktop operating system",
-          "A spreadsheet tool"
+          "Red Hat OpenShift on both sides",
+          "Red Hat Edge Manager",
+          "Red Hat Trusted Artifact Signer",
+          "Red Hat Lightspeed"
         ],
         "answer": 0,
         "why": "OpenShift runs the same way on-premises and in public clouds, so apps move with less rework.",
         "icon": "openshift"
       },
       {
-        "q": "The Shotgun erased bullets. Which Linux security feature did it stand for?",
+        "q": "A hijacked web server process tries to read files outside its role. What blocks it?",
         "choices": [
           "SELinux",
-          "kpatch",
-          "Quarkus",
-          "Podman"
+          "Kernel live patching (kpatch)",
+          "Image mode for RHEL",
+          "Red Hat Lightspeed"
         ],
         "answer": 0,
-        "why": "SELinux enforces mandatory access control and blocks actions a process should not take.",
+        "why": "SELinux enforces mandatory access control and blocks actions a process is not allowed to take.",
         "icon": "rhel"
+      }
+    ],
+    "s4": [
+      {
+        "q": "The team has old VMs and new containers and wants one platform for both. Which product?",
+        "choices": [
+          "Red Hat OpenShift Virtualization",
+          "Red Hat Advanced Cluster Management",
+          "Red Hat Device Edge",
+          "Red Hat Quay"
+        ],
+        "answer": 0,
+        "why": "OpenShift Virtualization runs VMs next to containers, managed with the same OpenShift tools.",
+        "icon": "openshift-virtualization"
+      },
+      {
+        "q": "Your Operator must back up the app's data and recover from failures. Which capability level is that?",
+        "choices": [
+          "Full Lifecycle (level 3)",
+          "Basic Install (level 1)",
+          "Seamless Upgrades (level 2)",
+          "Auto Pilot (level 5)"
+        ],
+        "answer": 0,
+        "why": "The model has five levels: Basic Install, Seamless Upgrades, Full Lifecycle (backup and failure recovery), Deep Insights and Auto Pilot.",
+        "icon": "operator"
+      },
+      {
+        "q": "Services must talk over mutual TLS without changing app code. In a sidecar mesh, what does that work?",
+        "choices": [
+          "A proxy beside each workload",
+          "A second copy of the app for failover",
+          "A backup of the app's data",
+          "A build job that runs beside the app"
+        ],
+        "answer": 0,
+        "why": "A sidecar proxy handles traffic, security (such as mutual TLS) and telemetry for the service it sits beside. Newer mesh versions can also run without sidecars.",
+        "icon": "openshift-service-mesh"
       }
     ],
     "s5": [
       {
-        "q": "What does a valid signature on a software artifact tell you?",
+        "q": "An image arrives with a valid signature. What does that prove?",
         "choices": [
-          "Who signed it, and that it was not changed",
-          "That it has no bugs",
-          "That it runs faster",
-          "That it is free"
+          "Who signed it, and that it was not changed since",
+          "Who built it, and on which machine",
+          "That it has no known CVEs",
+          "That it came from a trusted registry"
         ],
         "answer": 0,
-        "why": "A signature lets you verify the artifact's origin and that nobody tampered with it after signing.",
+        "why": "A signature proves who signed it and that nobody changed it after signing. Who built it, and where, is build provenance: a separate record.",
         "icon": "trusted-artifact-signer"
       },
       {
-        "q": "Which product signs and verifies software artifacts?",
+        "q": "Before deploying, you want to verify who signed an image. Which product does that?",
         "choices": [
           "Red Hat Trusted Artifact Signer",
+          "Red Hat Quay",
           "Red Hat Satellite",
-          "Red Hat Edge Manager",
-          "Red Hat OpenShift AI"
+          "Red Hat Lightspeed"
         ],
         "answer": 0,
-        "why": "Red Hat Trusted Artifact Signer signs and verifies artifacts so you can check what you deploy.",
+        "why": "Red Hat Trusted Artifact Signer signs and verifies artifacts. Quay stores images; Satellite and Lightspeed work on RHEL hosts.",
         "icon": "trusted-artifact-signer"
       },
       {
-        "q": "Your helpers were pipeline workers. Which product runs CI/CD pipelines on OpenShift?",
+        "q": "Builds should run on the cluster, the same way every time. Which product runs them?",
         "choices": [
           "Red Hat OpenShift Pipelines",
+          "Red Hat Trusted Artifact Signer",
           "Red Hat Quay",
-          "Red Hat Lightspeed",
-          "Red Hat Device Edge"
+          "Red Hat Advanced Cluster Management"
         ],
         "answer": 0,
         "why": "OpenShift Pipelines runs cloud-native CI/CD pipelines on OpenShift, based on Tekton.",
@@ -822,39 +862,39 @@
     ],
     "s6": [
       {
-        "q": "What is shadow AI?",
+        "q": "Teams are using AI tools nobody tracks, updates or controls. What is that called?",
         "choices": [
-          "Models used with no oversight or lifecycle",
-          "A dark mode for AI apps",
-          "AI that only runs at night",
-          "A backup copy of a model"
+          "Shadow AI",
+          "Edge inference",
+          "A signed model",
+          "Synthetic training data"
         ],
         "answer": 0,
         "why": "Shadow AI means models and tools used outside governance: no tracking, updates or controls.",
         "icon": "red-hat-ai"
       },
       {
-        "q": "Which product helps teams build, serve and monitor models on OpenShift?",
+        "q": "A team wants to build, serve and monitor its models on OpenShift in one place. Which product?",
         "choices": [
           "Red Hat OpenShift AI",
-          "Red Hat Satellite",
-          "Red Hat Trusted Artifact Signer",
-          "Red Hat Edge Manager"
+          "Red Hat AI Inference",
+          "Red Hat OpenShift Pipelines",
+          "Red Hat Lightspeed"
         ],
         "answer": 0,
-        "why": "Red Hat OpenShift AI manages the model lifecycle on OpenShift, across hybrid cloud.",
+        "why": "Red Hat OpenShift AI covers the model lifecycle on OpenShift. Red Hat AI Inference serves models; it doesn't build or monitor them.",
         "icon": "red-hat-ai"
       },
       {
-        "q": "What is Red Hat AI Inference for?",
+        "q": "A trained model must answer many users fast. Which product serves it?",
         "choices": [
-          "Serving models fast and at scale",
-          "Managing printers",
-          "Signing container images",
-          "Replacing a database"
+          "Red Hat AI Inference",
+          "Red Hat OpenShift Pipelines",
+          "Red Hat Trusted Artifact Signer",
+          "Red Hat Lightspeed"
         ],
         "answer": 0,
-        "why": "Red Hat AI Inference is an inference stack built on vLLM and llm-d that serves models fast and consistently at scale.",
+        "why": "Red Hat AI Inference is an inference stack built on vLLM and llm-d that serves models fast and at scale. Pipelines runs builds, Trusted Artifact Signer signs, and Lightspeed checks RHEL systems.",
         "icon": "red-hat-ai"
       }
     ]
@@ -879,7 +919,9 @@
     },
     "medalGold": "GOLD",
     "medalSilver": "SILVER",
-    "medalNone": "--"
+    "medalNone": "--",
+    "learn": "YOU'LL LEARN",
+    "toolCalls": "TOOL CALLS"
   },
   "debriefUi": {
     "title": "DEBRIEF",
@@ -889,7 +931,12 @@
     "bonus": "+5,000",
     "answer": "ANSWER",
     "hint": "Move to choose, {A} to answer",
-    "timeout": "TIME UP"
+    "timeout": "TIME UP",
+    "next": "Read it, then {A} to go on",
+    "nextRight": "{A} to go on",
+    "back": "This question comes back later in the run.",
+    "secondTry": "DEBRIEF · SECOND TRY",
+    "lastCall": "LAST CALL · SECOND TRY"
   },
   "nameEntry": {
     "title": "NEW HIGH SCORE",
@@ -945,7 +992,7 @@
       ],
       [
         "Learn",
-        "Power-ups stand for Red Hat products and features doing their real jobs. Read the tech tips."
+        "When a threat arrives, play stops: pick the tool that fixes it. Power-ups stand for real products and features too."
       ]
     ],
     "footer": "Press fire to start"
@@ -959,7 +1006,7 @@
     "close": "Close",
     "mode": "Default mode",
     "modes": {
-      "booth": "Booth Run (about 3 min)",
+      "booth": "Booth Run (about 5 min)",
       "full": "Full Run (stages 1 to 6)"
     },
     "difficulty": "Difficulty",
@@ -1084,5 +1131,433 @@
     "gold": {
       "text": "+500"
     }
-  }
+  },
+  "toolCall": {
+    "title": "TOOL CALL",
+    "comeback": "TOOL CALL · SECOND TRY",
+    "lastCall": "LAST CALL · SECOND TRY",
+    "threat": "INCOMING THREAT",
+    "ask": "Which tool fixes it?",
+    "hint": "Move to choose, {A} or 1-3 to deploy",
+    "right": "RIGHT TOOL",
+    "rightBonus": "+{n}",
+    "wrong": "WRONG TOOL",
+    "rightIs": "Right tool: {tool}. {why}",
+    "back": "This threat comes back later. Try again then.",
+    "noBack": "It stays on your report with the right answer.",
+    "next": "{A} to fly on",
+    "nextWrong": "Read it, then {A} to fly on",
+    "lastCallTitle": "LAST CALL",
+    "lastCallBody": "Before your report: one more try at what you missed."
+  },
+  "report": {
+    "secured": "MISSION SECURED",
+    "open": "THREATS LEFT OPEN",
+    "gameOver": "GAME OVER",
+    "quit": "RUN ENDED",
+    "securedSub": "Every threat met the right tool.",
+    "openSub": "Some threats got the wrong tool. Here is what fits.",
+    "tools": "Tool calls right first time: {first} of {met}. Fixed in the end: {solved} of {met}.",
+    "quiz": "Debrief: {right} of {n} right.",
+    "canNow": "YOU CAN NOW",
+    "canNowLines": [
+      "Match a real IT problem to the Red Hat product built for it.",
+      "Say why a near-miss product falls short.",
+      "Find each product's documentation to go deeper."
+    ],
+    "missed": "WHAT YOU MISSED",
+    "noMisses": "No misses. Every call was right first time.",
+    "youPicked": "You picked {pick}.",
+    "rightTool": "Right tool: {tool}.",
+    "timeUp": "Time ran out.",
+    "rightAnswer": "Answer: {answer}.",
+    "used": "PRODUCTS YOU USED",
+    "solved": "Solved: {threat}",
+    "noneUsed": "No tool calls this run.",
+    "nextTitle": "NEXT STEP",
+    "next": "Read more at docs.redhat.com (each product's path is above). Next in the arcade: Pod Hopper, to recognise products, their upstreams and what their tools print.",
+    "pages": "Page {i} of {n}  ·  {A} for the next page"
+  },
+  "products": {
+    "edge-manager": {
+      "name": "Red Hat Edge Manager",
+      "line": "Enrolls edge devices into a managed fleet and handles their updates and monitoring.",
+      "docs": "docs.redhat.com/en/documentation/red_hat_edge_manager"
+    },
+    "device-edge": {
+      "name": "Red Hat Device Edge",
+      "line": "A lightweight platform for small, resource-constrained devices at the edge.",
+      "docs": "docs.redhat.com/en/documentation/red_hat_device_edge"
+    },
+    "ansible": {
+      "name": "Red Hat Ansible Automation Platform",
+      "line": "Runs the same playbook across many systems.",
+      "docs": "docs.redhat.com/en/documentation/red_hat_ansible_automation_platform"
+    },
+    "satellite": {
+      "name": "Red Hat Satellite",
+      "line": "Manages content, patching and provisioning for RHEL systems from one place.",
+      "docs": "docs.redhat.com/en/documentation/red_hat_satellite"
+    },
+    "kpatch": {
+      "name": "Kernel live patching (kpatch)",
+      "line": "Applies selected critical and important kernel fixes to a running RHEL kernel, with no reboot.",
+      "docs": "docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/managing_monitoring_and_updating_the_kernel"
+    },
+    "image-mode": {
+      "name": "Image mode for RHEL",
+      "line": "Ships the OS as a container image; an update takes effect after a reboot and can be rolled back.",
+      "docs": "docs.redhat.com/en/documentation/red_hat_enterprise_linux (guide: Using image mode for RHEL)"
+    },
+    "lightspeed": {
+      "name": "Red Hat Lightspeed",
+      "line": "Formerly Red Hat Insights: analyzes RHEL systems, finds risks and recommends fixes.",
+      "docs": "docs.redhat.com/en/documentation/red_hat_lightspeed"
+    },
+    "quay": {
+      "name": "Red Hat Quay",
+      "line": "A container registry that stores images and scans them for vulnerabilities.",
+      "docs": "docs.redhat.com/en/documentation/red_hat_quay"
+    },
+    "acm": {
+      "name": "Red Hat Advanced Cluster Management for Kubernetes",
+      "line": "One control point for clusters across clouds: policy, apps and lifecycle.",
+      "docs": "docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes"
+    },
+    "selinux": {
+      "name": "SELinux",
+      "line": "Mandatory access control in RHEL: blocks actions a process is not allowed to take.",
+      "docs": "docs.redhat.com/en/documentation/red_hat_enterprise_linux (guide: Using SELinux)"
+    },
+    "openshift": {
+      "name": "Red Hat OpenShift",
+      "line": "One consistent application platform across on-premises and public clouds.",
+      "docs": "docs.redhat.com/en/documentation/openshift_container_platform"
+    },
+    "virt": {
+      "name": "Red Hat OpenShift Virtualization",
+      "line": "Runs VMs and containers side by side on one platform, with the same OpenShift tools.",
+      "docs": "docs.redhat.com/en/documentation/openshift_container_platform (guide: Virtualization)"
+    },
+    "operator": {
+      "name": "Kubernetes Operators, managed on OpenShift",
+      "line": "An Operator packages, deploys and manages an app on Kubernetes, including upgrades.",
+      "docs": "docs.redhat.com/en/documentation/openshift_container_platform (guide: Operators)"
+    },
+    "mesh": {
+      "name": "Red Hat OpenShift Service Mesh",
+      "line": "Manages traffic, security and telemetry between services.",
+      "docs": "docs.redhat.com/en/documentation/red_hat_openshift_service_mesh"
+    },
+    "kafka": {
+      "name": "Streams for Apache Kafka",
+      "line": "Streams events between applications in real time.",
+      "docs": "docs.redhat.com/en/documentation/red_hat_streams_for_apache_kafka"
+    },
+    "pipelines": {
+      "name": "Red Hat OpenShift Pipelines",
+      "line": "Runs cloud-native CI/CD pipelines on OpenShift, based on Tekton.",
+      "docs": "docs.redhat.com/en/documentation/red_hat_openshift_pipelines"
+    },
+    "tas": {
+      "name": "Red Hat Trusted Artifact Signer",
+      "line": "Signs and verifies software artifacts, based on Sigstore.",
+      "docs": "docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer"
+    },
+    "acs": {
+      "name": "Red Hat Advanced Cluster Security for Kubernetes",
+      "line": "Protects running workloads: detects runtime policy violations and can respond.",
+      "docs": "docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes"
+    },
+    "oai": {
+      "name": "Red Hat OpenShift AI",
+      "line": "Helps teams build, serve and monitor models on OpenShift, across hybrid cloud.",
+      "docs": "docs.redhat.com/en/documentation/red_hat_openshift_ai"
+    },
+    "inference": {
+      "name": "Red Hat AI Inference",
+      "line": "Serves models fast and at scale; built on vLLM and llm-d.",
+      "docs": "docs.redhat.com/en/documentation/red_hat_ai_inference"
+    }
+  },
+  "threats": [
+    {
+      "id": "edge-fleet",
+      "stage": "s1",
+      "threat": "Hundreds of small devices out in the field must join one fleet, get updates and be watched.",
+      "short": "Edge devices to enroll and update",
+      "tools": [
+        "edge-manager",
+        "acm",
+        "lightspeed"
+      ],
+      "why": "Red Hat Edge Manager enrolls edge devices into a managed fleet and handles their updates and monitoring.",
+      "wrong": {
+        "acm": "Red Hat Advanced Cluster Management manages Kubernetes clusters, not a fleet of small devices.",
+        "lightspeed": "Red Hat Lightspeed finds risks and recommends fixes; it does not enroll or update devices."
+      },
+      "booth": "s1"
+    },
+    {
+      "id": "edge-os",
+      "stage": "s1",
+      "threat": "A device on a factory floor has little memory and power, and needs a small operating system it can run.",
+      "short": "A small device that needs a light OS",
+      "tools": [
+        "device-edge",
+        "virt",
+        "satellite"
+      ],
+      "why": "Red Hat Device Edge is a lightweight platform built for small, resource-constrained devices at the edge.",
+      "wrong": {
+        "virt": "OpenShift Virtualization runs VMs on an OpenShift cluster; it is not an OS for one small device.",
+        "satellite": "Red Hat Satellite manages RHEL hosts from a central server; it is not the device's OS."
+      }
+    },
+    {
+      "id": "automate",
+      "stage": "s1",
+      "threat": "The same configuration fix has to go out to 300 servers tonight, done the same way on every one.",
+      "short": "One fix for 300 servers",
+      "tools": [
+        "ansible",
+        "lightspeed",
+        "tas"
+      ],
+      "why": "Red Hat Ansible Automation Platform runs the same playbook across many systems.",
+      "wrong": {
+        "lightspeed": "Red Hat Lightspeed can tell you which servers need the fix; running it everywhere is automation's job.",
+        "tas": "Red Hat Trusted Artifact Signer signs and verifies software; it does not change server configuration."
+      },
+      "booth": "s1"
+    },
+    {
+      "id": "patch",
+      "stage": "s2",
+      "threat": "40 RHEL servers are missing the same security update, and you want to patch them all from one place.",
+      "short": "40 RHEL servers missing an update",
+      "tools": [
+        "satellite",
+        "edge-manager",
+        "acm"
+      ],
+      "why": "Red Hat Satellite manages content, patching and provisioning for RHEL systems from one place.",
+      "wrong": {
+        "edge-manager": "Red Hat Edge Manager manages fleets of edge devices, not the servers in your data center.",
+        "acm": "Red Hat Advanced Cluster Management manages Kubernetes clusters, not the packages on RHEL hosts."
+      },
+      "booth": "s1"
+    },
+    {
+      "id": "livepatch",
+      "stage": "s2",
+      "threat": "A critical kernel fix is out, and this server can't be rebooted until the weekend.",
+      "short": "A kernel fix with no reboot allowed",
+      "tools": [
+        "kpatch",
+        "image-mode",
+        "lightspeed"
+      ],
+      "why": "Kernel live patching (kpatch) applies selected critical and important kernel fixes to the running RHEL kernel, with no reboot.",
+      "wrong": {
+        "image-mode": "Image mode for RHEL updates the whole OS image, and the new image takes effect after a reboot.",
+        "lightspeed": "Red Hat Lightspeed can flag the vulnerable kernel, but it does not patch the running kernel."
+      }
+    },
+    {
+      "id": "exposure",
+      "stage": "s2",
+      "threat": "A new CVE is published, and nobody knows which of your RHEL servers are exposed to it.",
+      "short": "Which servers a new CVE hits",
+      "tools": [
+        "lightspeed",
+        "quay",
+        "ansible"
+      ],
+      "why": "Red Hat Lightspeed (formerly Insights) analyzes your RHEL systems, finds risks such as CVE exposure and recommends fixes.",
+      "wrong": {
+        "quay": "Red Hat Quay scans container images in its registry, not your running RHEL servers.",
+        "ansible": "Ansible Automation Platform runs the fix once you know where; it does not find the exposure for you."
+      }
+    },
+    {
+      "id": "clusters",
+      "stage": "s3",
+      "threat": "Twelve OpenShift clusters across three clouds, each set up by hand, with no single place to apply policy.",
+      "short": "Clusters across clouds with no control point",
+      "tools": [
+        "acm",
+        "satellite",
+        "edge-manager"
+      ],
+      "why": "Red Hat Advanced Cluster Management for Kubernetes gives one control point for clusters across clouds: policy, apps and lifecycle.",
+      "wrong": {
+        "satellite": "Red Hat Satellite manages RHEL hosts, not Kubernetes clusters.",
+        "edge-manager": "Red Hat Edge Manager manages edge devices, not clusters across clouds."
+      }
+    },
+    {
+      "id": "confine",
+      "stage": "s3",
+      "threat": "A hijacked web server process tries to read files it should never touch.",
+      "short": "A hijacked process reaching for files",
+      "tools": [
+        "selinux",
+        "kpatch",
+        "image-mode"
+      ],
+      "why": "SELinux enforces mandatory access control: it blocks actions a process is not allowed to take.",
+      "wrong": {
+        "kpatch": "Kernel live patching fixes kernel bugs without a reboot; it does not limit what a process may access.",
+        "image-mode": "Image mode for RHEL changes how the OS is built and updated, not what a running process may do."
+      }
+    },
+    {
+      "id": "platform",
+      "stage": "s3",
+      "threat": "One app must run on-premises and on two public clouds, with as little rework as possible.",
+      "short": "One app on-premises and in two clouds",
+      "tools": [
+        "openshift",
+        "device-edge",
+        "satellite"
+      ],
+      "why": "Red Hat OpenShift gives one consistent application platform across hybrid cloud, so apps move with less rework.",
+      "wrong": {
+        "device-edge": "Red Hat Device Edge is built for small edge devices, not as an app platform across clouds.",
+        "satellite": "Red Hat Satellite manages RHEL hosts; it does not give apps one platform across clouds."
+      }
+    },
+    {
+      "id": "vms",
+      "stage": "s4",
+      "threat": "Hundreds of old VMs run on a separate stack from your containers, with separate tools and teams.",
+      "short": "Old VMs on a separate stack",
+      "tools": [
+        "virt",
+        "satellite",
+        "device-edge"
+      ],
+      "why": "Red Hat OpenShift Virtualization runs VMs and containers side by side on one platform, managed with the same OpenShift tools.",
+      "wrong": {
+        "satellite": "Red Hat Satellite manages RHEL hosts and their content; it does not run VMs next to containers.",
+        "device-edge": "Red Hat Device Edge is for small devices at the edge; it does not bring a data center's VMs onto one platform."
+      },
+      "booth": "s4"
+    },
+    {
+      "id": "operator",
+      "stage": "s4",
+      "threat": "A database on your cluster must be installed, upgraded and backed up the same way every time.",
+      "short": "A database to install, upgrade and back up",
+      "tools": [
+        "operator",
+        "mesh",
+        "quay"
+      ],
+      "why": "An Operator packages, deploys and manages an app on Kubernetes, including upgrades; OpenShift installs and manages Operators for you.",
+      "wrong": {
+        "mesh": "OpenShift Service Mesh handles traffic between services; it does not run the database's upgrades or backups.",
+        "quay": "Red Hat Quay stores container images; it does not run or manage the database."
+      },
+      "booth": "s4"
+    },
+    {
+      "id": "traffic",
+      "stage": "s4",
+      "threat": "Services call each other with no encryption between them and no view of their traffic.",
+      "short": "Unencrypted, unwatched service traffic",
+      "tools": [
+        "mesh",
+        "kafka",
+        "pipelines"
+      ],
+      "why": "Red Hat OpenShift Service Mesh manages traffic, security and telemetry between services, including encryption between them.",
+      "wrong": {
+        "kafka": "Streams for Apache Kafka streams events between apps; it does not secure or watch every service-to-service call.",
+        "pipelines": "OpenShift Pipelines builds and deploys apps; it does not manage their traffic at run time."
+      }
+    },
+    {
+      "id": "sign",
+      "stage": "s5",
+      "threat": "An image arrives, and there's no way to tell who signed it or whether it changed since.",
+      "short": "An image nobody can verify",
+      "tools": [
+        "tas",
+        "quay",
+        "lightspeed"
+      ],
+      "why": "Red Hat Trusted Artifact Signer signs and verifies software artifacts: who signed it, and that it has not changed since.",
+      "wrong": {
+        "quay": "Red Hat Quay stores and serves images; storing an image does not prove who signed it.",
+        "lightspeed": "Red Hat Lightspeed analyzes RHEL systems for risk; it does not sign or verify artifacts."
+      }
+    },
+    {
+      "id": "builds",
+      "stage": "s5",
+      "threat": "Every build runs by hand on someone's laptop, a different way each time.",
+      "short": "Builds run by hand on laptops",
+      "tools": [
+        "pipelines",
+        "tas",
+        "quay"
+      ],
+      "why": "Red Hat OpenShift Pipelines runs cloud-native CI/CD pipelines on OpenShift, based on Tekton, the same way every time.",
+      "wrong": {
+        "tas": "Red Hat Trusted Artifact Signer signs what you built; it does not run the build.",
+        "quay": "Red Hat Quay stores the images after a build; it does not run the build."
+      }
+    },
+    {
+      "id": "runtime",
+      "stage": "s5",
+      "threat": "A running container starts doing something its security policy forbids.",
+      "short": "A container breaking policy at run time",
+      "tools": [
+        "acs",
+        "tas",
+        "lightspeed"
+      ],
+      "why": "Red Hat Advanced Cluster Security for Kubernetes protects running workloads: it detects runtime policy violations and can respond.",
+      "wrong": {
+        "tas": "Red Hat Trusted Artifact Signer checks where software came from before it runs; it does not watch containers at run time.",
+        "lightspeed": "Red Hat Lightspeed analyzes RHEL hosts for risks; it is not a runtime guard for Kubernetes workloads."
+      },
+      "booth": "s4"
+    },
+    {
+      "id": "shadow",
+      "stage": "s6",
+      "threat": "Teams train and serve models on their own, with no tracking, review or lifecycle.",
+      "short": "Models with no oversight or lifecycle",
+      "tools": [
+        "oai",
+        "satellite",
+        "ansible"
+      ],
+      "why": "Red Hat OpenShift AI helps teams build, serve and monitor models on OpenShift, across hybrid cloud.",
+      "wrong": {
+        "satellite": "Red Hat Satellite manages RHEL hosts; it does not manage the model lifecycle.",
+        "ansible": "Ansible Automation Platform automates IT tasks; it does not give teams a managed platform for models."
+      }
+    },
+    {
+      "id": "serve",
+      "stage": "s6",
+      "threat": "A trained model has to answer thousands of requests, quickly and at scale.",
+      "short": "A model to serve at scale",
+      "tools": [
+        "inference",
+        "kafka",
+        "tas"
+      ],
+      "why": "Red Hat AI Inference serves models fast and at scale; it is built on vLLM and llm-d.",
+      "wrong": {
+        "kafka": "Streams for Apache Kafka streams events; it does not run the model.",
+        "tas": "Red Hat Trusted Artifact Signer signs and verifies artifacts; it does not serve models."
+      }
+    }
+  ]
 }

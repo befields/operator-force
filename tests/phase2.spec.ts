@@ -21,7 +21,7 @@ test('intro + kit cards', async ({ page }) => {
   const errors = await boot(page, 1600, 900);
   await of(page, 'start', 'vertical', 1); await of(page, 'step', 0.6);
   await page.screenshot({ path: `${OUT}/card-intro-1600x900.png` });
-  await of(page, 'step', 4.2);
+  await of(page, 'step', 7.0); // the intro card now holds 7 s (objectives to read)
   await page.screenshot({ path: `${OUT}/card-kit-1600x900.png` });
   expect(errors).toEqual([]);
 });

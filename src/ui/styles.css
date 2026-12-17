@@ -456,3 +456,60 @@ html[data-colorblind="1"] .uptime-segs i.on { background: linear-gradient(180deg
 .hud-bossbar[data-hit="1"] .hud-bossbar-bar { transform: translateX(1px); }
 html[data-reduce-flash="1"] .hud-bossbar[data-hit="1"] .hud-bossbar-bar i.on { background: #ffc8a8; box-shadow: none; }
 html[data-reduce-flash="1"] .hud-bossbar[data-hit="1"] .hud-bossbar-bar { transform: none; }
+
+/* ---------- Learning: title objectives, stage objectives, tool calls, held tips, pause help, end report ---------- */
+.title-learn { margin: 2vmin auto 0; max-width: min(92vw, 760px); padding: clamp(8px, 1.4vmin, 18px) clamp(12px, 2vmin, 24px); background: var(--glass); border-top: 2px solid var(--rh-red); text-align: left; display: flex; flex-direction: column; gap: 0.35em; font: 500 clamp(12px, 1.6vmin, 22px)/1.35 var(--font-display); color: var(--ink); }
+.title-learn p { margin: 0; }
+.title-learn-k { font: 800 clamp(12px, 1.3vmin, 18px)/1.2 var(--font-display); letter-spacing: 0.22em; color: var(--rh-red); margin-top: 0.2em; }
+@media (max-height: 520px) { .rule { margin: 1vmin auto; } .title-learn { margin-top: 1vmin; gap: 0.15em; line-height: 1.25; } .series { margin-bottom: 0.6vmin; } }
+.card-learn { color: var(--rh-red); margin-top: 2px; }
+.card .card-objectives li { font-size: max(13px, calc(var(--u) * 15px)); }
+
+.toolcall { position: absolute; inset: 0; display: grid; place-items: center; padding: 4%; pointer-events: auto; background: rgba(2,4,9,0.55); z-index: 20; }
+.toolcall-card { width: min(100%, 640px); max-height: 100%; overflow: auto; background: rgba(4,7,13,0.95); border-top: 3px solid var(--gold); padding: calc(var(--u) * 22px) calc(var(--u) * 28px) calc(var(--u) * 18px); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%); display: flex; flex-direction: column; gap: calc(var(--u) * 10px); box-shadow: 0 20px 60px rgba(0,0,0,0.6); animation: cardin 0.25s ease-out; }
+.toolcall-head .card-k { color: var(--gold); }
+.toolcall-k { font: 800 max(12px, calc(var(--u) * 13px))/1 var(--font-display); letter-spacing: 0.26em; color: var(--rh-red); }
+.toolcall-threat { font: 700 max(15px, calc(var(--u) * 22px))/1.3 var(--font-display); color: #fff; }
+.toolcall-ask { font: 500 max(13px, calc(var(--u) * 15px))/1.3 var(--font-display); color: var(--ink-dim); }
+.toolcall-choices { display: flex; flex-direction: column; gap: calc(var(--u) * 8px); }
+/* every option looks the same: no icon, no colour; only the threat tells you which fits */
+.toolcall-choice { all: unset; box-sizing: border-box; display: flex; gap: 12px; align-items: center; padding: max(10px, calc(var(--u) * 12px)) 14px; min-height: 44px; background: rgba(255,255,255,0.05); border-left: 3px solid transparent; font: 600 max(13px, calc(var(--u) * 17px))/1.3 var(--font-display); color: #fff; cursor: pointer; }
+.toolcall-choice.sel { background: rgba(255,255,255,0.16); border-left-color: #fff; }
+.toolcall-choice.right { background: rgba(40,160,90,0.28); border-left-color: #3ad07a; }
+.toolcall-choice.wrong { background: rgba(238,0,0,0.25); border-left-color: var(--rh-red); }
+.toolcall-choice.right::after { content: "\2713"; margin-left: auto; padding-left: 10px; font-weight: 900; }
+.toolcall-choice.wrong::after { content: "\2715"; margin-left: auto; padding-left: 10px; font-weight: 900; }
+html[data-colorblind="1"] .toolcall-choice.right { background: rgba(40,120,220,0.3); border-left-color: #3ab4ff; }
+.toolcall-num { font: 600 max(12px, calc(var(--u) * 13px))/1 var(--font-mono); color: var(--ink-dim); width: 1.2em; }
+.toolcall-result { display: flex; flex-direction: column; gap: 5px; padding-top: 4px; }
+.toolcall-result b { font: 900 max(14px, calc(var(--u) * 18px))/1.1 var(--font-display); letter-spacing: 0.18em; }
+.toolcall-result.ok b { color: #3ad07a; } .toolcall-result.no b { color: var(--rh-red); }
+html[data-colorblind="1"] .toolcall-result.ok b { color: #3ab4ff; }
+.toolcall-result span, .debrief-result .debrief-right, .debrief-result .debrief-back { font: 400 max(13px, calc(var(--u) * 15px))/1.35 var(--font-display); color: var(--ink); }
+.debrief-result .debrief-right { font-weight: 700; color: #fff; }
+.debrief-result .debrief-back { color: var(--gold); }
+
+.hud-tip.hold { box-shadow: 0 0 0 2px #fff; }
+.hud-tip-hold { font: 700 max(12px, calc(var(--u) * 12px))/1.2 var(--font-display); letter-spacing: 0.08em; color: #ffe9a8; }
+.hud-hold-veil { position: absolute; inset: 0; background: rgba(2,4,9,0.35); pointer-events: none; }
+.hud-flash.breach { background: var(--rh-red); }
+@media (prefers-reduced-motion: reduce) { .toolcall-card, .card, .debrief-card { animation: none; } }
+
+.hud-paused { max-height: 96%; overflow: auto; max-width: min(94vw, 720px); }
+.hud-paused-how { margin-top: 1em; text-align: left; display: flex; flex-direction: column; gap: 0.5em; font: 500 clamp(12px, 1.6vmin, 18px)/1.35 var(--font-display); color: var(--ink); }
+.hud-paused-k { font: 800 clamp(12px, 1.4vmin, 16px)/1.2 var(--font-display); letter-spacing: 0.22em; color: var(--rh-red); }
+.hud-paused-how .ht-row { display: grid; grid-template-columns: minmax(7em, auto) 1fr; gap: 0.8em; }
+.hud-paused-quit { color: #ffd38a; }
+.hud-paused-quitbtn { all: unset; align-self: flex-start; padding: 0.5em 1em; min-height: 44px; box-sizing: border-box; display: flex; align-items: center; border: 1px solid var(--rh-red); font: 800 clamp(12px, 1.4vmin, 16px)/1 var(--font-display); letter-spacing: 0.2em; cursor: pointer; }
+
+.card-report { width: min(100%, 720px); max-height: 100%; overflow: auto; pointer-events: auto; }
+.cards:has(.card-report) { padding: 3%; }
+.card-report .card-h { color: var(--gold); text-align: center; }
+.report-can { margin: 0; }
+.report-list { display: flex; flex-direction: column; gap: calc(var(--u) * 8px); }
+.report-row { display: flex; flex-direction: column; gap: 2px; padding: 6px 10px; background: rgba(255,255,255,0.04); border-left: 3px solid var(--beam); font: 400 max(12px, calc(var(--u) * 14px))/1.35 var(--font-display); color: var(--ink); }
+.report-row.miss { border-left-color: var(--rh-red); }
+.report-row b { font-weight: 700; color: #fff; }
+.report-why { color: #d8dde6; }
+.report-docs { font: 400 max(12px, calc(var(--u) * 13px))/1.3 var(--font-mono); color: var(--beam); word-break: break-all; }
+.report-next { text-align: left; }

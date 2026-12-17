@@ -37,7 +37,7 @@ export class Hud {
   readonly meterFS = new MeterView(true, FULLSTACK_SLOTS);
   readonly uptime = new UptimeView();
   private tipIcon: HTMLImageElement; private bossStage: HTMLElement; readonly cineBars: HTMLElement[];
-  private tip: HTMLElement; private tipT: HTMLElement; private tipB: HTMLElement; private tipTimer = 0;
+  private tip: HTMLElement; private tipT: HTMLElement; private tipB: HTMLElement; private tipTimer = 0; private tipHold: HTMLElement; private holdVeil: HTMLElement;
   private controls: HTMLElement;
   private boss: HTMLElement; private bossName: HTMLElement; private bossSegs: HTMLElement[] = []; private bossMsg: HTMLElement;
   private warn: HTMLElement; private warnSub: HTMLElement;
@@ -71,6 +71,7 @@ export class Hud {
     const tipRow = el('div', 'hud-tip-row', undefined, this.tip);
     this.tipIcon = el('img', 'hud-tip-icon', undefined, tipRow); this.tipIcon.alt = ''; this.tipIcon.hidden = true;
     this.tipT = el('div', 'hud-tip-t', '', tipRow); this.tipB = el('div', 'hud-tip-b', '', this.tip);
+    this.tipHold = el('div', 'hud-tip-hold', t.tipHold, this.tip); this.tipHold.hidden = true;
     this.controls = el('div', 'hud-controls');
 
     this.boss = el('div', 'hud-bossbar', undefined, this.frame); this.boss.hidden = true;
@@ -81,10 +82,20 @@ export class Hud {
     this.warn = el('div', 'hud-warning', t.warning, this.frame); this.warnSub = el('small', undefined, '', this.warn); this.warn.hidden = true;
 
     this.cineBars = [el('div', 'cine-bar top', undefined, this.frame), el('div', 'cine-bar bottom', undefined, this.frame)];
+    this.holdVeil = el('div', 'hud-hold-veil', undefined, this.frame); this.holdVeil.hidden = true;
     this.paused = el('div', 'hud-paused', undefined, this.root);
     el('div', 'hud-paused-title', t.paused, this.paused);
     this.pausedWhy = el('div', 'hud-paused-why', t.pausedAuto, this.paused); this.pausedWhy.hidden = true;
     el('div', 'hud-paused-hint', t.pausedHint, this.paused);
+    // how to play stays one press away: the goal, the controls and how to end the run
+    const how = el('div', 'hud-paused-how', undefined, this.paused);
+    el('div', 'hud-paused-k', t.howTitle, how);
+    el('div', 'hud-paused-goal', t.goal, how);
+    const rows = el('div', 'ht-list', undefined, how);
+    for (const [k, v] of content.howTo.lines.slice(0, 4)) { const r = el('div', 'ht-row', undefined, rows); el('b', undefined, k, r); el('span', undefined, v, r); }
+    el('div', 'hud-paused-quit', t.quit, how);
+    const quit = el('button', 'hud-paused-quitbtn', t.quitTouch, how); quit.type = 'button';
+    quit.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); this.onQuit?.(); });
     this.paused.setAttribute('role', 'button');
     this.paused.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); this.onResume?.(); });
     this.rotate = el('div', 'hud-rotate', t.rotateHint, this.root);
@@ -122,6 +133,11 @@ export class Hud {
   showTip(title: string, body: string, seconds = 3, icon?: string) {
     this.tipIcon.hidden = !icon; if (icon && this.tipIcon.src !== icon) this.tipIcon.src = icon;
     this.set(this.tipT, title); this.set(this.tipB, body); this.tip.classList.remove('off'); this.tipTimer = seconds; this.areas.bottom.classList.add('tip-on'); }
+  /** A tip holding play: the tip gets a 'play paused' line and stays until hideTip(). */
+  setTipHold(on: boolean) {
+    this.tip.classList.toggle('hold', on); this.tipHold.hidden = !on; this.holdVeil.hidden = !on;
+  }
+  hideTip() { this.tipTimer = 0; this.tip.classList.add('off'); this.areas.bottom.classList.remove('tip-on'); }
   setBoss(name: string | null, frac = 0, msg = '') {
     const on = name ? '1' : '0'; if (this.root.dataset.boss !== on) this.root.dataset.boss = on;
     if (!name) { this.boss.hidden = true; return; }
@@ -139,6 +155,8 @@ export class Hud {
   setPaused(p: boolean, auto = false) { this.paused.hidden = !p; this.pausedWhy.hidden = !auto; }
   /** Called when the paused panel is clicked or tapped. */
   onResume: (() => void) | null = null;
+  /** Called when END RUN is tapped on the paused panel. */
+  onQuit: (() => void) | null = null;
   private pausedWhy!: HTMLElement;
   show(v: boolean) { this.root.hidden = !v; }
 

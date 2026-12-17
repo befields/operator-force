@@ -108,9 +108,9 @@ function resize() {
 }
 addEventListener('resize', resize);
 
-function newRun(demo: boolean): Run {
+function newRun(demo: boolean, coach = !demo, seed?: number): Run {
   run?.dispose();
-  const r = new Run(envMap, input, hud, settings.difficulty, settings.mode, demo);
+  const r = new Run(envMap, input, hud, settings.difficulty, settings.mode, demo, coach, seed);
   r.hiScore = refreshHi();
   r.onView = (w) => post.setView(w.scene, w.camera, w.env.bloom);
   r.onComplete = (res) => { const m = r.mode; r.dispose(); run = null; endRun(res, m); };
@@ -122,9 +122,10 @@ function showRun(r: Run) {
   hud.applyLayout(w.orientation, w.layout);
   post.setView(w.scene, w.camera, w.env.bloom);
 }
-function startRun(players: 1 | 2) {
+/** Start a run. Players always get coaching (tool calls, pausing tips); test hooks may turn it off to test the shooter alone. */
+function startRun(players: 1 | 2, coach = true, seed?: number) {
   clearOverlay(); attractTag.hidden = true; exitHint.hidden = true;
-  if (!run || run.demo) run = newRun(false);
+  if (!run || run.demo || (run.coach !== null) !== coach || seed !== undefined) run = newRun(false, coach, seed);
   mode = 'play'; paused = false; touchEl.style.display = '';
   showRun(run);
   input.p2Joined = players === 2;
@@ -223,7 +224,7 @@ function update(dt: number) {
   }
   if (!run) return;
   if (p1.start || p2.start) setPause(!paused);
-  if (paused) return;
+  if (paused) { if (p1.bDown || p2.bDown) quitRun(); return; }
   if (p2.aDown && !run.world.pilots[1].joined) { input.p2Joined = true; run.joinP2(); }
   run.update(dt);
 }
@@ -232,6 +233,10 @@ function setPause(p: boolean, auto = false) {
   paused = p; hud.setPaused(p, auto); pauseAudio.root.hidden = !p; pauseAudio.refresh();
   if (!p) { try { window.focus(); } catch { /* ignore */ } }
 }
+/** End the run from the pause screen: the report still shows (what you missed, products, next step). */
+function quitRun() { if (!run || mode !== 'play') return; setPause(false); run.quit(); }
+hud.onQuit = quitRun;
+addEventListener('keydown', (e) => { if (e.code === 'KeyQ' && paused && !e.ctrlKey && !e.metaKey && !e.altKey) quitRun(); });
 // Resume by clicking the paused panel (gives keyboard focus back to the game, e.g. inside an embedding page).
 hud.onResume = () => setPause(false);
 // Auto-pause when the page loses keyboard focus (Esc or a click outside an embedding frame, alt-tab, tab switch).
@@ -256,6 +261,6 @@ resize(); applySettings(); toTitle();
 const loop = startLoop(update, render);
 loadEmbeddedModels().catch(() => undefined); // optional GLBs (none by default); stages built later pick them up
 document.fonts.ready.then(() => {
-  installTestHooks({ loop, getRun: () => run, startRun, input, get frames() { return frames; }, get mode() { return mode; }, projectedFraction,
+  installTestHooks({ loop, getRun: () => run, startRun, quitRun, setPause: (p: boolean) => setPause(p), input, get frames() { return frames; }, get mode() { return mode; }, projectedFraction,
     app: { names, admin, toTitle, attract, endRun: (r: RunResult[]) => endRun(r, settings.mode), get tables() { return tables; }, get settings() { return settings; }, get idle() { return idle; }, quality: () => ({ setting: settings.quality, level: qualityLevel(), locked: autoQ.locked, shadows: renderer.shadowMap.enabled, pixelRatio: renderer.getPixelRatio() }), audio: () => ({ state: engine.ctx?.state ?? 'none', track: music.track, section: music.section }) } });
 });

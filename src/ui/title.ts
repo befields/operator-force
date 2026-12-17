@@ -27,7 +27,7 @@ export function mountTitle(root: HTMLElement): HTMLElement {
     logo.draggable = false;
     logo.decoding = 'sync';
   }
-  el('div', 'chip', t.buildLabel, top);
+  el('div', 'chip', 'v' + __OF_VERSION__, top);
 
   const center = el('div', 'title-center', undefined, wrap);
   el('p', 'series', t.series, center);
@@ -37,13 +37,18 @@ export function mountTitle(root: HTMLElement): HTMLElement {
   h1.appendChild(document.createTextNode(' ' + rest.join(' ')));
   el('div', 'rule', undefined, center);
   el('p', 'tagline', t.tagline, center);
+  // what you'll learn and how to play, before the first press
+  const learn = el('div', 'title-learn', undefined, center);
+  el('div', 'title-learn-k', t.learnTitle, learn);
+  for (const line of t.learn) el('p', undefined, line, learn);
+  el('div', 'title-learn-k', t.howTitle, learn);
+  el('p', undefined, t.how, learn);
 
   const bottom = el('div', 'title-bottom', undefined, wrap);
   el('div', 'press', isTouchDevice() ? t.pressStartTouch : t.pressStart, bottom);
   const footer = el('div', 'footer', undefined, bottom);
   el('span', undefined, t.footer, footer);
   el('span', 'hi', 'HI 000000', footer);
-  el('span', undefined, 'v' + __OF_VERSION__, footer);
 
   root.appendChild(wrap);
   return wrap;
