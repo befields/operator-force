@@ -672,15 +672,15 @@
   "debrief": {
     "s1": [
       {
-        "q": "What does Red Hat Edge Manager do?",
+        "q": "Two thousand shop-floor devices need enrolling, updating and watching. Which product does that?",
         "choices": [
-          "Enrolls edge devices into a fleet and manages their updates and monitoring",
-          "Manages many Kubernetes clusters across clouds",
-          "Finds risks on RHEL systems and recommends fixes",
-          "Patches RHEL servers in the data center from one place"
+          "Red Hat Edge Manager",
+          "Red Hat Advanced Cluster Management",
+          "Red Hat Lightspeed",
+          "Red Hat Satellite"
         ],
         "answer": 0,
-        "why": "Red Hat Edge Manager manages edge devices at scale: enrollment, updates and monitoring. The others are Advanced Cluster Management, Lightspeed and Satellite.",
+        "why": "Red Hat Edge Manager manages edge devices at scale: enrollment, updates and monitoring. Advanced Cluster Management manages clusters, Lightspeed finds risks, and Satellite manages RHEL servers.",
         "icon": "edge-manager"
       },
       {
@@ -696,12 +696,12 @@
         "icon": "device-edge"
       },
       {
-        "q": "What does a playbook in Red Hat Ansible Automation Platform let you do?",
+        "q": "A fix must go out to 300 servers, the same steps on each one. What do you write?",
         "choices": [
-          "Run the same steps on many systems",
-          "Sign a container image",
-          "Scan an image for CVEs",
-          "Run VMs next to containers"
+          "An Ansible playbook",
+          "A Trusted Artifact Signer signature",
+          "A Quay image scan",
+          "An OpenShift Virtualization VM"
         ],
         "answer": 0,
         "why": "Ansible Automation Platform runs the same playbook across many systems, so a fix goes out the same way everywhere.",
@@ -722,50 +722,50 @@
         "icon": "rhel"
       },
       {
-        "q": "What does Red Hat Satellite do?",
+        "q": "Your data-center RHEL servers need patches and the right content, managed from one place. Which product?",
         "choices": [
-          "Manages content, patching and provisioning for RHEL systems",
-          "Enrolls and updates edge devices",
-          "Manages Kubernetes clusters across clouds",
-          "Signs and verifies software artifacts"
+          "Red Hat Satellite",
+          "Red Hat Edge Manager",
+          "Red Hat Advanced Cluster Management",
+          "Red Hat Trusted Artifact Signer"
         ],
         "answer": 0,
-        "why": "Red Hat Satellite manages content, patching and provisioning for RHEL systems from one place.",
+        "why": "Red Hat Satellite manages content, patching and provisioning for RHEL systems from one place. Edge Manager manages devices, and Advanced Cluster Management manages clusters.",
         "icon": "satellite"
       },
       {
-        "q": "What does Red Hat Lightspeed (formerly Insights) do for RHEL systems?",
+        "q": "A new CVE is out. You need to know which RHEL systems are exposed and how to fix them. Which product tells you?",
         "choices": [
-          "Finds risks and recommends fixes",
-          "Runs playbooks on many hosts",
-          "Stores container images",
-          "Applies kernel fixes without a reboot"
+          "Red Hat Lightspeed (formerly Insights)",
+          "Red Hat Ansible Automation Platform",
+          "Red Hat Quay",
+          "Kernel live patching (kpatch)"
         ],
         "answer": 0,
-        "why": "Red Hat Lightspeed analyzes your systems and flags risks with recommended fixes; running the fix is a job for automation.",
+        "why": "Red Hat Lightspeed analyzes your systems and flags risks with recommended fixes. Ansible runs the fix, and Quay scans images, not running servers.",
         "icon": "lightspeed"
       }
     ],
     "s3": [
       {
-        "q": "What does Red Hat Advanced Cluster Management for Kubernetes manage?",
+        "q": "Your apps run on Kubernetes clusters in three clouds, and policy must be the same on all of them. Which product?",
         "choices": [
-          "Many Kubernetes clusters across clouds: policy, apps and lifecycle",
-          "RHEL hosts and their packages",
-          "A fleet of small edge devices",
-          "Traffic between services"
+          "Red Hat Advanced Cluster Management",
+          "Red Hat Satellite",
+          "Red Hat Edge Manager",
+          "Red Hat OpenShift Service Mesh"
         ],
         "answer": 0,
         "why": "Advanced Cluster Management gives one control point for clusters across clouds. Satellite manages RHEL hosts, Edge Manager manages devices, and a service mesh manages traffic.",
         "icon": "acm"
       },
       {
-        "q": "Why run apps on Red Hat OpenShift across hybrid cloud?",
+        "q": "An app runs on-premises and must move to a public cloud with little rework. What helps most?",
         "choices": [
-          "One consistent platform, so apps move with less rework",
-          "It manages fleets of edge devices",
-          "It signs every container image",
-          "It scans RHEL hosts for risks"
+          "Red Hat OpenShift on both sides",
+          "Red Hat Edge Manager",
+          "Red Hat Trusted Artifact Signer",
+          "Red Hat Lightspeed"
         ],
         "answer": 0,
         "why": "OpenShift runs the same way on-premises and in public clouds, so apps move with less rework.",
@@ -786,19 +786,19 @@
     ],
     "s4": [
       {
-        "q": "What does Red Hat OpenShift Virtualization let you do?",
+        "q": "The team has old VMs and new containers and wants one platform for both. Which product?",
         "choices": [
-          "Run VMs and containers side by side on one platform",
-          "Manage clusters across clouds",
-          "Run a small OS on edge devices",
-          "Store container images"
+          "Red Hat OpenShift Virtualization",
+          "Red Hat Advanced Cluster Management",
+          "Red Hat Device Edge",
+          "Red Hat Quay"
         ],
         "answer": 0,
         "why": "OpenShift Virtualization runs VMs next to containers, managed with the same OpenShift tools.",
         "icon": "openshift-virtualization"
       },
       {
-        "q": "In the Operator Capability Model, which level adds backup and failure recovery?",
+        "q": "Your Operator must back up the app's data and recover from failures. Which capability level is that?",
         "choices": [
           "Full Lifecycle (level 3)",
           "Basic Install (level 1)",
@@ -810,21 +810,21 @@
         "icon": "operator"
       },
       {
-        "q": "In a service mesh, what is a sidecar?",
+        "q": "Services must talk over mutual TLS without changing app code. In a sidecar mesh, what does that work?",
         "choices": [
-          "A proxy beside your workload that handles its traffic",
+          "A proxy beside each workload",
           "A second copy of the app for failover",
           "A backup of the app's data",
           "A build job that runs beside the app"
         ],
         "answer": 0,
-        "why": "A sidecar proxy manages traffic, security and telemetry for the service it sits beside. Newer mesh versions can also run without sidecars.",
+        "why": "A sidecar proxy handles traffic, security (such as mutual TLS) and telemetry for the service it sits beside. Newer mesh versions can also run without sidecars.",
         "icon": "openshift-service-mesh"
       }
     ],
     "s5": [
       {
-        "q": "What does a valid signature on a software artifact tell you?",
+        "q": "An image arrives with a valid signature. What does that prove?",
         "choices": [
           "Who signed it, and that it was not changed since",
           "Who built it, and on which machine",
@@ -862,19 +862,19 @@
     ],
     "s6": [
       {
-        "q": "What is shadow AI?",
+        "q": "Teams are using AI tools nobody tracks, updates or controls. What is that called?",
         "choices": [
-          "Models and AI tools used with no oversight or lifecycle",
-          "Models served from GPUs at the edge",
-          "A model whose files have been signed",
-          "A model trained on synthetic data"
+          "Shadow AI",
+          "Edge inference",
+          "A signed model",
+          "Synthetic training data"
         ],
         "answer": 0,
         "why": "Shadow AI means models and tools used outside governance: no tracking, updates or controls.",
         "icon": "red-hat-ai"
       },
       {
-        "q": "Which product helps teams build, serve and monitor models on OpenShift?",
+        "q": "A team wants to build, serve and monitor its models on OpenShift in one place. Which product?",
         "choices": [
           "Red Hat OpenShift AI",
           "Red Hat AI Inference",
@@ -886,15 +886,15 @@
         "icon": "red-hat-ai"
       },
       {
-        "q": "What is Red Hat AI Inference for?",
+        "q": "A trained model must answer many users fast. Which product serves it?",
         "choices": [
-          "Serving models fast and at scale",
-          "Training models from scratch",
-          "Signing model files",
-          "Tracking who uses AI tools"
+          "Red Hat AI Inference",
+          "Red Hat OpenShift Pipelines",
+          "Red Hat Trusted Artifact Signer",
+          "Red Hat Lightspeed"
         ],
         "answer": 0,
-        "why": "Red Hat AI Inference is an inference stack built on vLLM and llm-d that serves models fast and at scale.",
+        "why": "Red Hat AI Inference is an inference stack built on vLLM and llm-d that serves models fast and at scale. Pipelines runs builds, Trusted Artifact Signer signs, and Lightspeed checks RHEL systems.",
         "icon": "red-hat-ai"
       }
     ]
