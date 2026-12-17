@@ -1,19 +1,20 @@
 # AGENTS.md
 
-Instructions for AI coding agents (and the people using them) working on **Operator Force**: a 3D shooter, built with TypeScript and Vite into one offline HTML file.
+Instructions for AI coding agents (and the people using them) working on **Operator Force**: a 3D arcade shooter that teaches which Red Hat product fits which problem, built with TypeScript, three.js and Vite into one offline HTML file.
 
 Read `CONTRIBUTING.md` too; everything there applies. If the two ever disagree, the stricter rule wins.
 
 ## Project
 
-- Source: `src/`.
-- `dist/operator-force.html` and `dist/operator-force-open.html` are built by `npm run build:both`. Rebuild them and commit them with your change.
+- Source: `src/` (all player-facing text, tool calls and Debrief questions in `src/content/content.json`), `scripts/`.
+- `dist/operator-force.html` and `dist/operator-force-open.html` are built by `npm run build:both`. Rebuild them and commit them with your change; never edit them by hand.
+- Every product claim has its source in `docs/facts.md`. Change a claim only with a source, and update that file too.
 
 ```bash
 npm ci
 npm run build:both     # type-check and build both editions
 npm run lint:security  # project security lint
-npm run test:unit      # unit tests
+npm run test:unit      # kit, score, settings and learning rules
 npm run test:e2e       # Playwright browser tests (CHROME_PATH to choose Chrome)
 ```
 

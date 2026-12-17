@@ -11,7 +11,7 @@ Thanks for helping. Small pull requests are easiest to review: one idea per pull
 
 ## Build and test
 
-`npm ci && npm run build` type-checks, builds `dist/operator-force.html` and audits it. See "Develop and build" and "Tests and checks" in the README.
+`npm ci && npm run build` type-checks, builds `dist/operator-force.html` and audits it. See "Run, build, test" in the README and `docs/development.md`.
 
 ## Two editions
 
