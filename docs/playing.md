@@ -57,7 +57,8 @@ Each stage hands you a kit with its own rules:
 2. Open the admin menu with **Ctrl+Shift+A**, or tap the title logo **5 times within 3 seconds** (touch screens).
 3. In admin, set:
    - **Mode and difficulty**: Booth Run with Booth difficulty is the default. Booth difficulty is gentler (slower bullets, smaller hitbox, auto-bomb once per life).
-   - **Attract mode** and **idle seconds**: after this many idle seconds the title rolls into a self-playing demo, and any input returns to the title.
+   - **Attract mode** and **idle seconds** (default 20): after this many idle seconds on the title, the autopilot plays about 38 s of real Stage 1 and Stage 4 under a `DEMO PLAY` label, then the title comes back and the idle timer starts again. Any key, click, tap or gamepad press ends the demo and does nothing else (it doesn't start a run or press a title button). The demo saves nothing: no scores, settings or anything else go to storage while it runs. With the system's reduce motion setting on, the demo doesn't start by itself.
+   - **URL options for recording or embedding:** `operator-force.html?demo=1` starts the demo after 2 s on the title and loops it (title, demo, title…), muted, whatever the reduce motion setting; add `&label=0` to hide the label. A player's input still ends it; the loop then waits the normal idle time before it starts again.
    - **Kiosk mode**: hides the exit hint and blocks right-click.
    - **Quality**: Auto (default), High, Medium or Low. Auto measures real frame time for 5 seconds after start and steps down High, then Medium, then Low until frames are under 20 ms, then locks. Pixel ratio is capped at 2 on every preset. Low also turns shadows off.
    - **Sound**: music, effects and volume.

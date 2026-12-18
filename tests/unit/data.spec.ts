@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { sanitizeName, validName, makeRecord, validRecord, checksum, parseImport, exportJson, emptyTables, insert, qualifies, merge, TABLE_SIZE, IMPORT_MAX_BYTES } from '../../src/data/scores';
 import { sanitizeSettings, DEFAULTS } from '../../src/data/settings';
+import { blockWrites, getItem, setItem } from '../../src/core/storage';
 
 test.describe('name rules', () => {
   test('sanitize keeps only A-Z 0-9 space dash, upper-cases, max 10', () => {
@@ -65,4 +66,17 @@ test.describe('import rejects malformed, oversized and tampered files', () => {
 test('settings are sanitized', () => {
   expect(sanitizeSettings({ difficulty: 'godlike', idle: 99999, volume: 7, kiosk: 'yes', mode: 'full' })).toEqual({ ...DEFAULTS, idle: 300, volume: 1, mode: 'full' });
   expect(sanitizeSettings(null)).toEqual(DEFAULTS);
+});
+
+test.describe('attract demo storage guard', () => {
+  test('writes are dropped while blocked and work again after', () => {
+    setItem('example.k', 'a');
+    blockWrites(true);
+    setItem('example.k', 'b'); setItem('example.new', 'x');
+    expect(getItem('example.k')).toBe('a');
+    expect(getItem('example.new')).toBeNull();
+    blockWrites(false);
+    setItem('example.k', 'c');
+    expect(getItem('example.k')).toBe('c');
+  });
 });

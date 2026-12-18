@@ -7,7 +7,8 @@ export function startLoop(update: (dt: number) => void, render: (alpha: number, 
   function tick(now: number) {
     requestAnimationFrame(tick);
     if (hidden || manual) { last = now; return; }
-    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    // the first frame's timestamp can be older than `last` (load time): never let it go negative and stall updates
+    const dt = Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now;
     acc += dt;
     let n = 0;
     while (acc >= STEP && n < 5) { update(STEP); acc -= STEP; n++; }

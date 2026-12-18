@@ -62,6 +62,13 @@ TypeScript 7 has no JavaScript API, so typescript-eslint cannot parse the source
 - **Kiosk mode:** hides the exit hint and disables right-click. It does not lock the browser. Use the browser's or the operating system's own kiosk mode (for example, Chrome's `--kiosk` flag) for that.
 - **Test hooks:** `window.__of` stays in the build so the shipped file is the tested file. It only changes the local game session. It gives nothing beyond what DevTools already gives a local user.
 
+## Addendum 2026-12-17: attract mode and URL options
+
+- **New input from outside:** two URL query options, `demo` (only the exact value `1` does anything) and `label` (only `0` does anything). They are compared, never parsed further, never shown on the page and never stored (`src/main.ts`). No other part of the URL is read.
+- **No writes during the demo:** `blockWrites()` in `src/core/storage.ts` drops every `setItem` while the demo runs, so a demo can't change scores or settings even through a path we didn't think of. Tested: storage is byte-identical after demo runs and an exit (`tests/phase4.spec.ts`), and in `tests/unit/data.spec.ts`.
+- **Input that ends the demo:** `src/core/demoGuard.ts` is the first listener on the page and swallows that input in the capture phase (key, its repeats and keyup; pointer, mouse, touch and the click after), so it can't start a run, toggle sound or press a title button. It adds no network use, storage or HTML sink. `npm run lint:security`: 0 errors.
+- **Sound:** `?demo=1` mutes the demo; the idle demo follows the player's own sound settings, and the browser still blocks audio until a first gesture.
+
 ## Residual risks (accepted)
 
 1. **Local score forgery** is possible through DevTools or the test hooks. There is no server to verify scores.

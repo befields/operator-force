@@ -6,7 +6,7 @@ import { KEY_ACTIONS, KEY_CODE_RE, type KeyMap } from '../core/input';
 
 export type Quality = 'auto' | 'high' | 'medium' | 'low';
 export interface Settings { mode: RunMode; difficulty: Difficulty; attract: boolean; idle: number; music: boolean; sfx: boolean; volume: number; quality: Quality; kiosk: boolean; reduceFlash: boolean; colorblind: boolean; keys: KeyMap }
-export const DEFAULTS: Settings = { mode: 'booth', difficulty: 'booth', attract: true, idle: 30, music: true, sfx: true, volume: 0.8, quality: 'auto', kiosk: false, reduceFlash: false, colorblind: false, keys: { p1: {}, p2: {} } };
+export const DEFAULTS: Settings = { mode: 'booth', difficulty: 'booth', attract: true, idle: 20, music: true, sfx: true, volume: 0.8, quality: 'auto', kiosk: false, reduceFlash: false, colorblind: false, keys: { p1: {}, p2: {} } };
 const KEY = 'of.settings.v1';
 const pick = <T,>(v: unknown, ok: readonly T[], d: T): T => (ok.includes(v as T) ? (v as T) : d);
 
