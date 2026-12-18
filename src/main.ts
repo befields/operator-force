@@ -9,9 +9,11 @@ import { Hud } from './ui/hud';
 import { mountTouch } from './ui/touch';
 import { NameEntry } from './ui/nameEntry';
 import { Admin } from './ui/admin';
-import { buildHowTo, buildScores } from './ui/screens';
+import { buildScores } from './ui/screens';
 import { el } from './ui/dom';
 import { Input } from './core/input';
+import { installDemoGuard } from './core/demoGuard';
+import { blockWrites } from './core/storage';
 import { startLoop } from './core/loop';
 import { AutoQuality, type QualityLevel } from './core/autoQuality';
 import { loadEmbeddedModels } from './render/glb';
@@ -27,6 +29,17 @@ import { mountAudioCtl } from './ui/audioCtl';
 
 type Mode = 'title' | 'play' | 'attract' | 'names' | 'scores';
 declare global { interface Window { __of?: Record<string, unknown> & { ready: boolean } } }
+
+// Attract (demo) mode URL options: ?demo=1 starts the demo after 2 s on the title and loops it (for recording or
+// embedding; muted); &label=0 hides the DEMO label. Read once at start-up; nothing from the URL reaches the page as text.
+const params = new URLSearchParams(location.search);
+const DEMO_URL = params.get('demo') === '1';
+const DEMO_LABEL = params.get('label') !== '0';
+const DEMO_URL_IDLE = 2;
+/** The player's own reduced-motion preference: the idle demo never starts by itself then (?demo=1 still does). */
+const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+// First listener on the page: while the demo runs, the input that ends it goes nowhere else.
+installDemoGuard(window, { active: () => mode === 'attract', exit: () => exitDemo(), activity: () => { idle = 0; } });
 
 const canvas = document.getElementById('gl') as HTMLCanvasElement;
 const ui = document.getElementById('ui') as HTMLElement;
@@ -58,6 +71,8 @@ let overlay: HTMLElement | null = null, overlayT = 0;
 let pending: RunResult[] = []; let lastRank = -1; let lastMode = settings.mode;
 const pilot = new Autopilot(0);
 let attractStep = 0, attractT = 0;
+/** ?demo=1 only: a player ended the demo, so the title waits the normal idle time before the loop resumes. */
+let demoInterrupted = false;
 
 // ---- audio: the context starts on the first user gesture (browser autoplay rules)
 const unlock = () => { engine.unlock(); };
@@ -113,7 +128,7 @@ function newRun(demo: boolean, coach = !demo, seed?: number): Run {
   const r = new Run(envMap, input, hud, settings.difficulty, settings.mode, demo, coach, seed);
   r.hiScore = refreshHi();
   r.onView = (w) => post.setView(w.scene, w.camera, w.env.bloom);
-  r.onComplete = (res) => { const m = r.mode; r.dispose(); run = null; endRun(res, m); };
+  r.onComplete = (res) => { const m = r.mode; r.dispose(); run = null; if (r.demo) toTitle(); else endRun(res, m); };
   return r;
 }
 function showRun(r: Run) {
@@ -133,6 +148,7 @@ function startRun(players: 1 | 2, coach = true, seed?: number) {
 }
 function toTitle() {
   clearOverlay(); attractTag.hidden = true; names.close();
+  if (mode === 'attract') { blockWrites(false); engine.setVolumes(settings.volume, settings.music, settings.sfx); }
   if (run) { run.dispose(); run = null; }
   music.play('title', 'loop'); pauseAudio.root.hidden = true; paused = false;
   mode = 'title'; idle = 0; titleEl.hidden = false; exitHint.hidden = settings.kiosk; hud.show(false); touchEl.style.display = 'none';
@@ -166,28 +182,31 @@ function showScores(m: typeof settings.mode, hl: number) {
   overlay = buildScores(ui, tables, m, hl, !persistent());
 }
 
-// ---- attract mode: Stage 1 demo, Stage 4 demo, scores, how to play, loop
+// ---- attract mode: about 38 s of real play (Stage 1, then Stage 4) flown by the autopilot, then back to the title.
+// Nothing is saved while it runs (storage writes are blocked), and with ?demo=1 it is muted.
 function attract() {
-  mode = 'attract'; exitHint.hidden = true; attractStep = 0; attractT = 0; titleEl.hidden = true; attractTag.hidden = false;
+  mode = 'attract'; exitHint.hidden = true; attractStep = 0; attractT = 0; titleEl.hidden = true; attractTag.hidden = !DEMO_LABEL;
+  demoInterrupted = false; blockWrites(true);
+  if (DEMO_URL) engine.setVolumes(settings.volume, false, false);
   attractScene();
 }
 function attractScene() {
   clearOverlay(); attractT = 0;
-  const step = attractStep % 4;
-  if (step === 0 || step === 1) {
-    if (step === 0 || !run) { run = newRun(true); showRun(run); run.start(1); run.world.god = true; }
-    if (step === 1) { run.jumpTo('s4'); showRun(run); run.world.god = true; }
-    // demo pilots start powered up so the kits are on show
-    const w = run.world, p = w.pilots[0];
-    if (step === 0) for (let i = 0; i < 2; i++) p.kit?.onPickup(p, 'P', w);
-    else { for (let i = 0; i < 3; i++) p.kit?.onPickup(p, 'crystal', w, i % 3); p.kit?.onPickup(p, 'bit', w); p.kit?.onPickup(p, 'bit', w); p.kit?.onPickup(p, 'missile', w); }
-  } else {
-    if (run) { run.dispose(); run = null; }
-    hud.show(false); post.setView(title.scene, title.camera, [0.6, 0.5, 0.8]);
-    overlay = step === 2 ? buildScores(ui, tables, settings.mode, -1, false) : buildHowTo(ui);
-  }
+  if (attractStep === 0 || !run) { run = newRun(true); showRun(run); run.start(1); run.world.god = true; }
+  if (attractStep === 1) { run.jumpTo('s4'); showRun(run); run.world.god = true; }
+  // demo pilots start powered up so the kits are on show
+  const w = run.world, p = w.pilots[0];
+  if (attractStep === 0) for (let i = 0; i < 2; i++) p.kit?.onPickup(p, 'P', w);
+  else { for (let i = 0; i < 3; i++) p.kit?.onPickup(p, 'crystal', w, i % 3); p.kit?.onPickup(p, 'bit', w); p.kit?.onPickup(p, 'bit', w); p.kit?.onPickup(p, 'missile', w); }
 }
-const ATTRACT_LEN = [24, 24, 8, 8];
+/** Seconds of each demo scene: Stage 1, then Stage 4. */
+const ATTRACT_LEN = [20, 18];
+/** A player's key, click, tap or pad press ends the demo; the guard (or update) has already swallowed it. */
+function exitDemo() {
+  if (mode !== 'attract') return;
+  if (DEMO_URL) demoInterrupted = true;
+  toTitle();
+}
 
 function anyInput(): boolean {
   const [p1, p2] = input.pads;
@@ -203,15 +222,19 @@ function update(dt: number) {
   if (mode === 'title') {
     t += dt; title.update(t, innerWidth / Math.max(1, innerHeight));
     idle += dt;
-    if (anyInput()) idle = 0;
+    if (anyInput() || p1.any) idle = 0;
     if (p1.aDown || p1.start) startRun(1); else if (p2.aDown) startRun(2);
-    else if (settings.attract && idle > settings.idle) attract();
+    else if (DEMO_URL && !demoInterrupted ? idle > DEMO_URL_IDLE : (DEMO_URL || (settings.attract && !reducedMotion())) && idle > settings.idle) attract();
     return;
   }
   if (mode === 'attract') {
-    if (anyInput()) { toTitle(); return; }
+    if (anyInput()) { exitDemo(); return; }
     attractT += dt;
-    if (attractT > ATTRACT_LEN[attractStep % 4]) { attractStep++; attractScene(); return; }
+    if (attractT > ATTRACT_LEN[attractStep]) {
+      attractStep++;
+      if (attractStep >= ATTRACT_LEN.length) toTitle(); else attractScene();
+      return;
+    }
     if (run) { pilot.drive(run.world, p1, dt); run.world.god = true; run.update(dt); }
     else { t += dt; title.update(t, innerWidth / Math.max(1, innerHeight)); }
     return;

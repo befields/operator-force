@@ -45,7 +45,7 @@ body { overscroll-behavior: none; touch-action: none; user-select: none; -webkit
 .footer { display: flex; gap: clamp(10px, 2.5vmin, 48px); font: 400 clamp(12px, 1.3vmin, 20px)/1 var(--font-mono); letter-spacing: 0.12em; color: var(--ink-dim); flex-wrap: wrap; justify-content: center; }
 .footer .hi { color: var(--gold); }
 
-@media (prefers-reduced-motion: reduce) { .press { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .press, .attract-tag { animation: none; } }
 @media (orientation: portrait) {
   .game-name { font-size: clamp(40px, 13vw, 200px); }
   .title-top { flex-direction: column; align-items: center; }

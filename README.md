@@ -39,7 +39,7 @@ Every stage's problem and tools: [`docs/playing.md`](docs/playing.md). Every pro
 | Pick a tool in a tool call | 1 / 2 / 3, or move + fire | Move + fire | Stick + A | Tap it |
 | Pause / end the run while paused | Esc or P / Q | | Start / B | II / END RUN |
 
-**The goal:** survive each stage, beat its boss and get every tool call right. Player 2 presses fire to join at any time. **Modes:** a **Booth Run** is about 5 minutes (stages 1 and 4); the **Full Run** is all six stages, with a Debrief quiz after each. Weapon kits, booth setup and high scores: [`docs/playing.md`](docs/playing.md).
+**The goal:** survive each stage, beat its boss and get every tool call right. Player 2 presses fire to join at any time. **Modes:** a **Booth Run** is about 5 minutes (stages 1 and 4); the **Full Run** is all six stages, with a Debrief quiz after each. **Attract mode:** after 20 s idle on the title the game plays itself for about 40 s (`DEMO PLAY` label), then returns to the title; any key, click, tap or pad press ends it. `?demo=1` starts it after 2 s and loops it (muted), `?demo=1&label=0` hides the label. Weapon kits, booth setup and high scores: [`docs/playing.md`](docs/playing.md).
 
 ## Screenshots
 

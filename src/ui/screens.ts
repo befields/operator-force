@@ -33,16 +33,3 @@ export function buildScores(parent: HTMLElement, tables: Tables, mode: RunMode, 
   el('div', 'panel-hint', t.continue, card);
   return root;
 }
-
-/** "How to play" card used by attract mode. */
-export function buildHowTo(parent: HTMLElement): HTMLElement {
-  const t = content.howTo;
-  const root = el('div', 'overlay howto', undefined, parent);
-  const card = el('div', 'panel wide', undefined, root);
-  const head = el('div', 'panel-head', undefined, card);
-  el('div', 'panel-title', t.title, head);
-  const list = el('div', 'ht-list', undefined, card);
-  for (const [k, v] of t.lines) { const r = el('div', 'ht-row', undefined, list); el('b', undefined, k, r); el('span', undefined, v, r); }
-  el('div', 'panel-hint', t.footer, card);
-  return root;
-}
