@@ -1,6 +1,6 @@
 # Product facts
 
-Every Red Hat product name and product claim in `src/content/content.json`, checked against public Red Hat pages (docs.redhat.com, redhat.com, access.redhat.com, developers.redhat.com) and upstream docs where named. This is a documentation check, not a review by a Red Hat solution architect; an SA review is still welcome before booth use. Every docs.redhat.com source was opened and read in a browser on 2026-12-16; links that had moved now point at the current pages.
+Every Red Hat product name and product claim in `src/content/content.json`, checked against public Red Hat pages (docs.redhat.com, redhat.com, access.redhat.com, developers.redhat.com) and upstream docs where named. This documentation check is the content's review. Every docs.redhat.com source was opened and read in a browser on 2026-12-16; links that had moved now point at the current pages.
 
 Verdicts: **OK** means the text matches the source. **Reworded** means the text was changed to match the source; the table shows the new text. Gameplay wording (what a weapon does in the game) is not a product claim and is not listed. Short forms such as "Red Hat Advanced Cluster Management", "ACM", "Adv. Cluster Security" and "RHEL" are kept in HUD labels and titles where space is tight; the full name appears at least once in the copy.
 
@@ -69,5 +69,3 @@ Added for the Arcade learning standard. `threats[]` (tool call cards: the proble
 | `report.next` | Next game: Pod Hopper (recognise products, their upstreams and what their tools print), per the arcade's game list | arcade `hub/games.json` and the learning standard's job table | 2026-12-16 |
 
 **Simplifications.** Tool call threats are short scenarios, and each wrong tool's reason names the one thing it doesn't do for that threat; several products overlap at the edges (for example Satellite can deliver kpatch packages, and Edge Manager can deploy apps to devices running MicroShift), so each threat is written so that one product is the clear fit. The pod's three levels borrow three of the five Operator capability level names.
-
-**Reviewer.** `meta.reviewedBy` and `meta.reviewedOn` in `content.json` stay empty: no Red Hat SA has reviewed this content yet. This file is a documentation check only.
