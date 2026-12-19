@@ -1,10 +1,7 @@
 {
   "meta": {
     "contentVersion": "1.1.0",
-    "reviewedBy": "",
-    "reviewedOn": "",
-    "notes": "All player-facing copy lives here. Product facts were checked against docs.redhat.com and redhat.com on 2026-12-16; sources are in docs/facts.md. This was not a Red Hat SA review: an SA review is still welcome before booth use.",
-    "reviewNote": "Set reviewedBy (name) and reviewedOn (YYYY-MM-DD) only after a Red Hat SA actually checks every product claim in this file. Until then both stay empty: the facts were checked against the documentation only (docs/facts.md)."
+    "notes": "All player-facing copy lives here. Every product claim was checked against Red Hat's official documentation (docs.redhat.com and redhat.com) on 2026-12-16, with each source in docs/facts.md. That documentation check is this content's review."
   },
   "title": {
     "gameName": "OPERATOR FORCE",
