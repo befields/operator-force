@@ -86,6 +86,8 @@ jobs:
             specs: tests/phase7.spec.ts
           - group: full run
             specs: tests/fullrun.spec.ts
+          - group: learning
+            specs: tests/learning.spec.ts
           - group: embedded GLB model
             specs: tests/glb.spec.ts
             glb: "1"

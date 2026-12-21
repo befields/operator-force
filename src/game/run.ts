@@ -5,6 +5,7 @@ import { makeRng } from '../core/rng';
 import type { Hud } from '../ui/hud';
 import { Cards, type CardSpec } from '../ui/cards';
 import { el } from '../ui/dom';
+import { disposeTree } from '../render/dispose';
 import { brandIcon } from '../ui/brand';
 import { Debrief, type DebriefQuestion } from '../ui/debrief';
 import { ToolCall } from '../ui/toolCall';
@@ -215,6 +216,11 @@ export class Run {
       const done = this.cards.update(dt, pads[0].aDown || pads[1].aDown);
       if (done) this.cardsDone();
     }
+    // the final report is up: the run is over, so nothing in the world may move, fire or score behind it
+    if (this.phase === 'complete' || this.phase === 'done') {
+      w.env.update(dt, w.scrollSpeed * dt * 0.4, w.time);
+      this.syncHud(dt); return;
+    }
     this.stage.update(w, dt);
     w.update(dt);
     this.handleEvents(w);
@@ -400,9 +406,15 @@ export class Run {
       const prev = this.stage, nxt = this.next ?? this.makeStage(this.order[this.idx + 1]);
       this.next = null; this.idx++;
       // carry players over
-      for (const p of prev.world.pilots) { const q = nxt.world.pilots[p.id]; q.score = p.score; q.lives = p.lives; if (p.joined) { if (p.id === 1) nxt.world.join(1); else nxt.world.resetPilot(q, true); } }
+      for (const p of prev.world.pilots) {
+        const q = nxt.world.pilots[p.id]; q.score = p.score; q.lives = p.lives;
+        if (p.joined) {
+          if (p.id === 1) nxt.world.join(1); else nxt.world.resetPilot(q, true);
+          if (p.lives < 0) { q.alive = false; q.root.visible = false; } // eliminated in co-op: stays out in the next stage too
+        }
+      }
       this.stage = nxt;
-      prev.world.clearAll();
+      prev.world.clearAll(); disposeTree(prev.world.scene, this.envMap);
       nxt.world.resize(innerWidth, innerHeight);
       this.onView?.(nxt.world);
       this.hud.applyLayout(nxt.world.orientation, nxt.world.layout);
@@ -419,14 +431,20 @@ export class Run {
     if (this.stage.id === id) return;
     const i = Math.max(0, this.order.indexOf(id));
     const prev = this.stage; const nxt = this.makeStage(id);
-    for (const p of prev.world.pilots) { const q = nxt.world.pilots[p.id]; q.score = p.score; q.lives = p.lives; if (p.joined) { if (p.id === 1) nxt.world.join(1); else nxt.world.resetPilot(q, true); } }
-    prev.world.clearAll(); this.cards.clear(); this.director.kind = 'none';
+    for (const p of prev.world.pilots) {
+      const q = nxt.world.pilots[p.id]; q.score = p.score; q.lives = p.lives;
+      if (p.joined) { if (p.id === 1) nxt.world.join(1); else nxt.world.resetPilot(q, true); if (p.lives < 0) { q.alive = false; q.root.visible = false; } }
+    }
+    prev.world.clearAll(); disposeTree(prev.world.scene, this.envMap); this.cards.clear(); this.director.kind = 'none';
+    if (this.next) disposeTree(this.next.world.scene, this.envMap);
     this.stage = nxt; this.idx = i; this.next = null;
     nxt.world.resize(innerWidth, innerHeight); this.onView?.(nxt.world); this.hud.applyLayout(nxt.world.orientation, nxt.world.layout);
     this.enterStage();
   }
-  /** Remove this run's DOM (cards, Debrief, flash). */
-  dispose() { sfx.chargeLevel(0); this.cards.root.remove(); this.debrief.root.remove(); this.toolCall.dispose(); this.flash.remove(); this.hud.setTipHold(false); this.hud.hideTip(); this.hud.setCinematic(false); this.hud.setBoss(null); }
+  /** Remove this run's DOM (cards, Debrief, flash) and free its stages' GPU memory. */
+  dispose() {
+    disposeTree(this.stage.world.scene, this.envMap); if (this.next && this.next !== this.stage) disposeTree(this.next.world.scene, this.envMap);
+    sfx.chargeLevel(0); this.cards.root.remove(); this.debrief.root.remove(); this.toolCall.dispose(); this.flash.remove(); this.hud.setTipHold(false); this.hud.hideTip(); this.hud.setCinematic(false); this.hud.setBoss(null); }
 
   /** The player ended the run from the pause screen: straight to the report (no Last call). */
   quit() {

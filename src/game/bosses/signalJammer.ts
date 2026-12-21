@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { toWorld } from '../../core/scaler';
+import { disposeTree } from '../../render/dispose';
 import { signalJammer } from '../../render/models1';
 import { fitScale } from '../../render/measure';
 import { JammerNode, Part } from '../enemies1';
@@ -40,7 +41,7 @@ export class SignalJammerBoss implements BossController {
       for (let i = 0; i < 4; i++) w.spawnPickup('gold', this.x + (i - 1.5) * 0.5, this.y - 0.5);
       w.emit({ type: 'bossDown', name: this.name });
     }
-    w.scene.remove(this.vis.root);
+    w.scene.remove(this.vis.root); disposeTree(this.vis.root, w.scene.environment);
     for (const n of this.nodes) if (!n.dead) { n.dead = true; }
     if (this.core && !this.core.dead) this.core.dead = true;
   }

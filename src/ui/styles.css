@@ -12,7 +12,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { margin: 0; height: 100%; background: #020409; overflow: hidden; color: var(--ink); font-family: var(--font-display); -webkit-font-smoothing: antialiased; }
-body { overscroll-behavior: none; touch-action: none; user-select: none; -webkit-user-select: none; }
+body { overscroll-behavior: none; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
 #app { position: fixed; inset: 0; }
 #gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 #ui { position: absolute; inset: 0; pointer-events: none; }
@@ -21,6 +21,7 @@ body { overscroll-behavior: none; touch-action: none; user-select: none; -webkit
 .title { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr auto; padding: max(3vmin, env(safe-area-inset-top)) max(4vmin, env(safe-area-inset-right)) max(3vmin, env(safe-area-inset-bottom)) max(4vmin, env(safe-area-inset-left)); }
 .title::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 55% at 50% 52%, rgba(2,4,9,0.55), rgba(2,4,9,0) 70%), linear-gradient(to bottom, rgba(2,4,9,0.55), rgba(2,4,9,0) 22%, rgba(2,4,9,0) 70%, rgba(2,4,9,0.8)); }
 .title > * { position: relative; }
+.title { pointer-events: auto; cursor: pointer; } /* TAP TO START: a tap anywhere on the title starts */
 
 .title-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 2vmin; }
 /* Logo: height-only sizing keeps aspect ratio; padding provides clear space. Never stretched. */
@@ -342,6 +343,7 @@ html[data-colorblind="1"] .debrief-result.ok b { color: #3ab4ff; }
 .attract-tag span { font: 700 max(12px, 1.6vmin)/1 var(--font-display); letter-spacing: 0.24em; }
 @keyframes blink { 50% { opacity: 0.55; } }
 .exit-hint { position: absolute; right: 12px; bottom: 8px; font: 400 12px/1 var(--font-mono); color: rgba(154,166,181,0.6); z-index: 5; }
+@media (pointer: coarse), (max-width: 700px) { .exit-hint { display: none; } } /* phones: no Esc key, and the hint sat on the volume slider */
 .admin-card { gap: 14px; }
 .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 22px; }
 .adm-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; font: 500 max(13px, 1.5vmin)/1.2 var(--font-display); color: var(--ink); border-bottom: 1px solid rgba(255,255,255,0.06); }

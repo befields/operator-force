@@ -300,7 +300,8 @@ export class World {
   }
 
   private updatePilot(p: Pilot, dt: number) {
-    if (!p.alive) { p.respawn -= dt; if (p.respawn <= 0) this.resetPilot(p, false); return; }
+    // a pilot out of lives stays out (in co-op the other pilot plays on); only a pilot with a life left respawns
+    if (!p.alive) { if (p.lives < 0) return; p.respawn -= dt; if (p.respawn <= 0) this.resetPilot(p, false); return; }
     p.invuln = Math.max(0, p.invuln - dt);
     const pad = this.input.pads[p.id];
     const g = this.geom, v = this.orientation === 'vertical';

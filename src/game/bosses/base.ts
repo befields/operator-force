@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { toWorld } from '../../core/scaler';
+import { disposeTree } from '../../render/dispose';
 import { Part } from '../enemies1';
 import type { BossController, Enemy, EnemyDef, PickupKind, World } from '../world';
 
@@ -39,7 +40,7 @@ export abstract class BossBase implements BossController {
       w.emit({ type: 'explosion', size: 3 });
       w.emit({ type: 'bossDown', name: this.name });
     }
-    this.root.visible = false; w.scene.remove(this.root);
+    this.root.visible = false; w.scene.remove(this.root); disposeTree(this.root, w.scene.environment);
     for (const e of this.parts) e.dead = true;
   }
 }
