@@ -272,6 +272,14 @@ function render(_alpha = 0, dtReal = 0) {
   frames++;
 }
 
+// "TAP TO START": a tap or click on the title starts a one-player run (not on the logo, which opens admin
+// after 5 taps, and not on the sound buttons or volume slider)
+titleEl.addEventListener('click', (e) => {
+  if (mode !== 'title' || admin.active || names.active) return;
+  if ((e.target as Element | null)?.closest('.logo-wrap, .audio-ctl, button, input, label, select, a')) return;
+  startRun(1);
+});
+
 // ---- admin: Ctrl+Shift+A, or 5 taps on the title logo within 3 s
 addEventListener('keydown', (e) => { if (e.ctrlKey && e.shiftKey && e.code === 'KeyA') { e.preventDefault(); admin.toggle(); } });
 const taps: number[] = [];
@@ -283,7 +291,9 @@ titleEl.querySelector('.logo-wrap')?.addEventListener('pointerdown', () => {
 resize(); applySettings(); toTitle();
 const loop = startLoop(update, render);
 loadEmbeddedModels().catch(() => undefined); // optional GLBs (none by default); stages built later pick them up
+// The test API (window.__of) exists only in an automated browser (navigator.webdriver: Playwright, Puppeteer),
+// never for a player at a booth, where it would let anyone read answers or post scores from the console.
 document.fonts.ready.then(() => {
-  installTestHooks({ loop, getRun: () => run, startRun, quitRun, setPause: (p: boolean) => setPause(p), input, get frames() { return frames; }, get mode() { return mode; }, projectedFraction,
+  if (navigator.webdriver) installTestHooks({ loop, getRun: () => run, startRun, quitRun, setPause: (p: boolean) => setPause(p), input, get frames() { return frames; }, get mode() { return mode; }, projectedFraction,
     app: { names, admin, toTitle, attract, endRun: (r: RunResult[]) => endRun(r, settings.mode), get tables() { return tables; }, get settings() { return settings; }, get idle() { return idle; }, quality: () => ({ setting: settings.quality, level: qualityLevel(), locked: autoQ.locked, shadows: renderer.shadowMap.enabled, pixelRatio: renderer.getPixelRatio() }), audio: () => ({ state: engine.ctx?.state ?? 'none', track: music.track, section: music.section }) } });
 });

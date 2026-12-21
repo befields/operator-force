@@ -1046,7 +1046,7 @@
     "storageOff": "Storage unavailable: scores and settings are kept in memory only.",
     "version": "Content version",
     "open": "Open with Ctrl+Shift+A or 5 taps on the logo",
-    "exitHint": "Esc: pause. Ctrl+Shift+A: admin.",
+    "exitHint": "Esc: pause.",
     "controls": "Controls (keyboard)",
     "players": {
       "p1": "P1",

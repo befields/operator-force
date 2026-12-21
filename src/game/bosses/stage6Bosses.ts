@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { applyCamera, toWorld } from '../../core/scaler';
 import { fitScale } from '../../render/measure';
+import { disposeTree } from '../../render/dispose';
 import type { Rng } from '../../render/textures';
 import { blackBox, shadowModel } from '../../render/models6';
 import type { Enemy, PickupKind, World } from '../world';
@@ -175,7 +176,7 @@ export class BlackBox extends BossBase {
   protected finish(w: World, killed: boolean, spread = 3, drops: PickupKind[] = []) {
     if (this.done) return;
     if (w.camHook) { w.camHook = null; applyCamera(w.camera, w.geom, w.layout); }
-    for (const f of this.vis.frags) w.scene.remove(f);
+    for (const f of this.vis.frags) { w.scene.remove(f); disposeTree(f, w.scene.environment); }
     super.finish(w, killed, spread, drops);
   }
 }
