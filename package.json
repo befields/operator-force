@@ -19,11 +19,11 @@
   "dependencies": {
     "@fontsource/red-hat-display": "5.3.1",
     "@fontsource/red-hat-mono": "5.3.1",
-    "three": "0.187.0"
+    "three": "0.188.0"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",
-    "@types/three": "0.187.0",
+    "@types/three": "0.188.0",
     "eslint": "10.17.0",
     "eslint-plugin-security": "4.2.1",
     "typescript": "7.0.2",
